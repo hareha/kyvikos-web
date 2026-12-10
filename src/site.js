@@ -94,7 +94,10 @@ function renderClients() {
   const host = document.getElementById('clients');
   if (!host) return;
   const base = import.meta.env.BASE_URL;
-  host.innerHTML = CLIENTS.map(
+  const cells = CLIENTS.map(
     (name, i) => `<div><img src="${base}images/site/clients/c${i + 1}.png" alt="${name}" loading="lazy" /></div>`,
-  ).join('');
+  );
+  // 마지막 줄의 남는 칸은 괘선 없이 비워 둔다(빈 상자로 보이지 않게)
+  while (cells.length % 5) cells.push('<div class="pad"></div>');
+  host.innerHTML = cells.join('');
 }

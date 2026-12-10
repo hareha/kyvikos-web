@@ -31,6 +31,8 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--fg);
+  /* 한글이 낱말 중간에서 끊기지 않게 — 띄어쓰기에서만 줄을 바꾼다 */
+  word-break: keep-all;
 }
 
 button {

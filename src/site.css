@@ -23,9 +23,11 @@ body.scrolled .topbar {
   color: var(--accent);
 }
 
-/* ── 섹션 공통 ───────────────────────── */
+/* ── 섹션 공통 ─────────────────────────
+   편집물처럼: 상자·둥근모서리 대신 **머리 괘선 + 2단 그리드**로 끊는다.
+   섹션마다 같은 세로 여백을 주면 리듬이 죽어서, 머리와 본문 간격을 따로 잡는다. */
 .section {
-  padding: 120px 24px;
+  padding: 136px 32px 148px;
 }
 .section.alt {
   background: #070a11;
@@ -33,49 +35,75 @@ body.scrolled .topbar {
   border-bottom: 1px solid var(--line);
 }
 .wrap {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
 }
-.section h2,
+
+/* 섹션 머리 — 왼쪽에 작은 라벨, 오른쪽에 제목·리드 */
+.sec-head {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.sec-head .eyebrow {
+  padding-top: 11px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.section h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+.sec-head .lead {
+  margin-top: 22px;
+}
+/* 3D 투어 머리글은 건드리지 않는다 */
 .exp-head h2 {
   margin: 14px 0 20px;
-  font-size: clamp(26px, 3.4vw, 40px);
+  font-size: clamp(24px, 2.8vw, 34px);
   font-weight: 700;
   line-height: 1.32;
   letter-spacing: -0.02em;
 }
 .lead {
-  max-width: 660px;
-  font-size: 15.5px;
-  line-height: 1.8;
-  color: #aab6c6;
+  max-width: 640px;
+  font-size: 16.5px;
+  line-height: 1.82;
+  color: #9aa7b9;
 }
 .lead b {
   font-weight: 600;
-  color: var(--accent);
+  color: var(--fg);
 }
 .lead-en {
-  margin-bottom: 18px;
+  margin-bottom: 26px;
   font-size: 13px;
-  letter-spacing: 0.06em;
-  color: var(--accent);
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 .sub-title {
-  margin: 88px 0 24px;
-  padding-bottom: 14px;
+  margin: 112px 0 0;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
-  font-size: 18px;
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
+/* 알약 배지 대신 작은 대문자 라벨 */
 .tag {
-  display: inline-block;
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  display: block;
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* 등장 애니메이션 — body.anim 은 스크립트가 붙인다.
@@ -94,18 +122,85 @@ body.anim .rise.in {
   .scroll-cue i { animation: none; }
 }
 
-/* ── 첫 화면: 회사소개 ───────────────────────── */
-.section.intro {
+/* ── 첫 화면: 회사소개 ─────────────────────────
+   행사 회사의 첫 화면에 그림이 없으면 아무것도 아닌 글만 남는다.
+   실제 수행한 현장 사진을 전폭으로 깔고, 글은 왼쪽 아래에 앉힌다. */
+.intro {
   position: relative;
   display: grid;
-  align-content: center;
+  align-content: end;
   min-height: 100vh;
   min-height: 100svh;
-  padding-top: 150px;
-  padding-bottom: 140px;
+  overflow: hidden;
+  padding: 150px 32px 132px;
+  background: #05070c;
+}
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 44%;
+  animation: intro-in 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes intro-in {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+/* 글이 읽히도록 왼쪽·아래로 어둠을 깐다 */
+.intro::before,
+.intro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.intro::before {
+  background: linear-gradient(98deg, rgba(3, 6, 12, 0.96) 0%, rgba(3, 6, 12, 0.88) 26%, rgba(3, 6, 12, 0.52) 54%, rgba(3, 6, 12, 0.14) 82%, rgba(3, 6, 12, 0.04) 100%);
+}
+.intro::after {
+  background: linear-gradient(to bottom, rgba(3, 6, 12, 0.62) 0%, rgba(3, 6, 12, 0) 22%, rgba(3, 6, 12, 0) 44%, rgba(3, 6, 12, 0.72) 82%, rgba(3, 6, 12, 0.95) 100%);
+}
+.intro-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.intro .lead {
+  max-width: 540px;
+  color: #cbd5e2;
+  text-shadow: 0 1px 14px rgba(3, 6, 12, 0.6);
+}
+.intro .lead-en {
+  color: rgba(238, 243, 250, 0.74);
+  text-shadow: 0 1px 14px rgba(3, 6, 12, 0.6);
+}
+.intro .hero-h {
+  text-shadow: 0 2px 26px rgba(3, 6, 12, 0.5);
+}
+.intro-credit {
+  position: absolute;
+  right: 32px;
+  bottom: 38px;
+  z-index: 1;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(238, 243, 250, 0.52);
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-bg { animation: none; }
+}
+
+/* 회사 개요 띠 — 사진 바로 아래, 글만 담백하게 */
+.facts-band {
+  padding-top: 92px;
+  padding-bottom: 104px;
+  border-bottom: 1px solid var(--line);
 }
 .scroll-cue {
   position: absolute;
+  z-index: 1;
   left: 50%;
   bottom: 34px;
   display: grid;
@@ -169,316 +264,381 @@ section[id] {
   scroll-margin-top: 68px;
 }
 
-/* ── 회사 개요 ───────────────────────── */
+/* ── 첫 화면 제목 ───────────────────────── */
+.hero-h {
+  margin-bottom: 24px;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+}
+
+/* ── 회사 개요 — 테두리 상자 대신 괘선 행 ───────────────────────── */
 .facts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  margin-top: 56px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
+  border-top: 1px solid var(--line);
 }
 .facts > div {
-  padding: 22px 24px;
-  background: var(--bg);
-}
-.section.alt .facts > div {
-  background: #070a11;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 56px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
 }
 .facts dt {
-  margin-bottom: 8px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
 .facts dd {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .facts dd span {
-  display: block;
-  margin-top: 4px;
-  font-size: 12.5px;
+  margin-left: 10px;
+  font-size: 13px;
   color: var(--muted);
 }
 
-/* ── 카드 ───────────────────────── */
-.cards {
+/* ── 사업 부문 — 가느다란 3단 대신 가로로 꽉 찬 번호 행 ───────────── */
+.pillars {
+  margin-top: 88px;
+  list-style: none;
+}
+.pillars li {
   display: grid;
-  gap: 16px;
-  margin-top: 48px;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, auto);
+  gap: 36px;
+  align-items: baseline;
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.3s;
 }
-.cards.three {
-  grid-template-columns: repeat(3, 1fr);
+.pillars li:last-child {
+  border-bottom: 1px solid var(--line);
 }
-.cards.two {
-  grid-template-columns: repeat(2, 1fr);
-  margin-top: 16px;
-}
-.card-box {
-  padding: 28px 26px 30px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.015);
-  transition: border-color 0.3s, background 0.3s;
-}
-.card-box:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  background: rgba(255, 255, 255, 0.04);
-}
-.card-box h3 {
-  margin: 16px 0 10px;
-  font-size: 19px;
+.pillars .idx {
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
 }
-.card-box p {
-  font-size: 14px;
+.pillars h3 {
+  font-size: clamp(21px, 2.1vw, 28px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+/* 설명을 오른쪽 끝에 붙여 줄의 양 끝을 잡는다 */
+.pillars p {
+  text-align: right;
+  font-size: 15.5px;
   line-height: 1.7;
-  color: #a7b3c3;
+  color: #8e9bad;
+}
+
+/* ── 부가 서비스(GREEN CHAIN · PROJECT 9.99) — 길이가 다르니 단이 아니라 행 ── */
+.addons {
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+}
+.addons article {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 56px;
+  padding: 34px 0 38px;
+  border-bottom: 1px solid var(--line);
+}
+.addons .tag {
+  padding-top: 7px;
+}
+.addons h3 {
+  margin-bottom: 12px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.addons p {
+  max-width: 640px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #8e9bad;
 }
 .bullets {
-  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  margin-top: 22px;
   padding-left: 0;
   list-style: none;
 }
 .bullets li {
-  position: relative;
-  padding-left: 14px;
-  margin-top: 8px;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #97a5b6;
-}
-.bullets li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 9px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #8e9bad;
 }
 
-/* ── 피처 (preVue / &BOX) ───────────────────────── */
+/* ── 피처 (preVue / &BOX) — 상자 없이 괘선 위 2단 ───────────────── */
 .feature {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 72px;
   align-items: center;
-  margin-top: 40px;
-  padding: 36px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.015);
+  margin-top: 72px;
+  padding-top: 44px;
+  border-top: 1px solid var(--line);
+}
+.feature.reverse {
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
 }
 .feature.reverse .feature-text {
   order: 2;
 }
+.sub-title + .feature {
+  margin-top: 0;
+  padding-top: 52px;
+  border-top: 0;
+}
 .feature h3 {
-  margin: 16px 0 12px;
-  font-size: 22px;
+  margin: 20px 0 14px;
+  font-size: 25px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.34;
+  letter-spacing: -0.03em;
 }
 .feature p {
-  font-size: 14.5px;
-  line-height: 1.8;
-  color: #a7b3c3;
+  font-size: 15.5px;
+  line-height: 1.82;
+  color: #8e9bad;
 }
+/* 어두운 렌더가 검은 배경에 얹히면 사진이 깨진 것처럼 보인다.
+   옅은 테두리로 화면을 끊어 주고 살짝 밝힌다. */
 .feature-visual {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: 12px;
   overflow: hidden;
-  background: #05070c;
+  background: #090d15;
+  border: 1px solid var(--line);
 }
 .feature-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.feature-visual.prevue {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-}
-.feature-visual.prevue span {
-  position: relative;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: var(--accent);
-}
-.prevue-grid {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 72%);
+/* 검은 배경 위에 떠 있는 렌더는 바짝 당겨 화면을 채운다 */
+.feature-visual.dark img {
+  transform: scale(1.38);
+  filter: brightness(1.18) contrast(1.03);
 }
 .specs {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px 20px;
-  margin-top: 20px;
+  margin-top: 26px;
   list-style: none;
 }
 .specs li {
-  font-size: 13px;
-  color: #a7b3c3;
+  padding: 11px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  font-size: 14px;
+  color: #c3ccd9;
+}
+.specs li:nth-child(odd) {
+  padding-right: 28px;
 }
 .specs b {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--muted);
 }
+/* 알약 버튼 대신 밑줄 링크 */
 .btn {
   display: inline-block;
-  margin-top: 22px;
-  padding: 11px 20px;
-  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  font-size: 13.5px;
+  margin-top: 28px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--muted);
+  font-size: 14.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--fg);
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.25s;
+  transition: border-color 0.25s, color 0.25s;
 }
 .btn:hover {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* ── 포트폴리오 ───────────────────────── */
+/* ── 포트폴리오 — 상자 없이 사진 + 캡션 ───────────────────────── */
 .venue-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 48px;
+  gap: 64px 40px;
+  margin-top: 96px;
 }
 .venue-card {
   display: block;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.015);
+  border: 0;
+  background: none;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.3s, transform 0.3s;
 }
-.venue-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  transform: translateY(-3px);
+.venue-card figure,
+.venue-card > span.shot {
+  display: block;
 }
 .venue-card img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  filter: saturate(0.9);
+  filter: saturate(0.88);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1), filter 0.4s;
+}
+.venue-card > div {
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
 }
 .venue-card:hover img {
   filter: none;
-}
-.venue-card > div {
-  padding: 20px 22px 24px;
+  transform: scale(1.025);
 }
 .venue-card h3 {
-  margin: 12px 0 6px;
-  font-size: 18px;
+  margin: 12px 0 7px;
+  font-size: 20px;
   font-weight: 700;
+  letter-spacing: -0.025em;
+  transition: color 0.25s;
+}
+.venue-card:hover h3 {
+  color: var(--accent);
 }
 .venue-card p {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .work-lists {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  gap: 0;
+  margin-top: 44px;
+}
+.work-lists > div {
+  padding-right: 32px;
+}
+.work-lists > div + div {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
 }
 .work-lists h4 {
-  margin-bottom: 14px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--accent);
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .work-lists ul {
   list-style: none;
 }
 .work-lists li {
-  padding: 7px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: #a7b3c3;
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #aab6c6;
 }
 
+/* 고객사 — 흰 판 하나 위에 괘선으로 칸을 나눈다.
+   예전처럼 칸마다 흰 상자를 깔면 로고가 모자란 마지막 칸이 빈 상자로 남는다. */
 .clients {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  margin-top: 40px;
+  background: #fbfbfc;
+  border-top: 1px solid #e4e4ea;
+  border-left: 1px solid #e4e4ea;
 }
-.clients div {
+.clients > div {
   display: grid;
   place-items: center;
-  padding: 18px 16px;
-  border-radius: 12px;
-  background: #f4f5f7;
+  padding: 26px 20px;
+  border-right: 1px solid #e4e4ea;
+  border-bottom: 1px solid #e4e4ea;
+}
+.clients > div.pad {
+  border-color: transparent;
 }
 .clients img {
   max-width: 100%;
-  max-height: 34px;
+  max-height: 32px;
   object-fit: contain;
+  filter: saturate(0.92);
+  transition: filter 0.3s;
+}
+.clients > div:hover img {
+  filter: none;
 }
 
-/* ── 문의 / 푸터 ───────────────────────── */
+/* ── 문의 — 괘선 행, 값은 크게 ───────────────────────── */
 .contact-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 44px;
+  margin-top: 72px;
+  border-top: 1px solid var(--line);
 }
 .contact-item {
-  display: block;
-  padding: 24px 26px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 56px;
+  padding: 28px 44px 30px 0;
+  border-bottom: 1px solid var(--line);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.3s, background 0.3s;
-}
-a.contact-item:hover {
-  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  background: rgba(255, 255, 255, 0.03);
+  transition: color 0.25s;
 }
 .contact-item span {
-  font-size: 11.5px;
+  padding-top: 9px;
+  font-size: 12.5px;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
 .contact-item strong {
   display: block;
-  margin: 10px 0 5px;
-  font-size: 18px;
+  font-size: clamp(22px, 2.3vw, 30px);
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 .contact-item em {
+  display: block;
+  margin-top: 8px;
   font-style: normal;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
+}
+/* 누를 수 있는 줄에만 화살표를 둔다 */
+a.contact-item::after {
+  content: '↗';
+  position: absolute;
+  right: 4px;
+  top: 32px;
+  font-size: 18px;
+  color: var(--muted);
+  transition: transform 0.25s, color 0.25s;
+}
+a.contact-item:hover {
+  color: var(--accent);
+}
+a.contact-item:hover::after {
+  color: var(--accent);
+  transform: translate(3px, -3px);
 }
 
 .site-footer {
@@ -504,35 +664,116 @@ a.contact-item:hover {
 }
 
 /* ── 모바일 ───────────────────────── */
+@media (max-width: 1080px) {
+  .sec-head,
+  .facts > div,
+  .addons article,
+  .contact-item {
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 32px;
+  }
+  .pillars li {
+    grid-template-columns: 56px minmax(0, 0.95fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+  .feature {
+    gap: 44px;
+  }
+}
+
 @media (max-width: 860px) {
-  .cards.three,
-  .cards.two,
-  .venue-cards,
-  .contact-grid,
-  .facts {
+  .venue-cards {
     grid-template-columns: 1fr;
+  }
+  .pillars li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 0 26px;
+  }
+  .pillars p {
+    text-align: left;
+  }
+  .bullets {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sec-head,
+  .facts > div,
+  .addons article,
+  .contact-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .addons article {
+    padding: 26px 0 30px;
+  }
+  .addons .tag,
+  .contact-item span {
+    padding-top: 0;
+  }
+  .sec-head {
+    gap: 18px;
+  }
+  .sec-head .eyebrow {
+    padding-top: 0;
+  }
+  a.contact-item::after {
+    top: 26px;
+  }
+  .venue-cards {
+    gap: 44px;
   }
   .work-lists {
     grid-template-columns: repeat(2, 1fr);
-    gap: 26px;
+  }
+  .work-lists > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .work-lists > div {
+    padding: 0 20px 26px 0;
   }
   .clients {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
-  .feature {
+  .clients > div {
+    padding: 18px 12px;
+  }
+  .clients img {
+    max-height: 24px;
+  }
+  .feature,
+  .feature.reverse {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding: 24px;
+    margin-top: 52px;
+    padding-top: 32px;
   }
   .feature.reverse .feature-text {
     order: 0;
   }
   .section {
-    padding: 84px 18px;
+    padding: 84px 20px 92px;
   }
-  .section.intro {
-    padding-top: 110px;
-    padding-bottom: 110px;
+  .intro {
+    padding: 112px 20px 72px;
+  }
+  /* 좁은 화면에서 가운데를 그대로 잘라내면 황룡원이 화면 밖으로 밀린다 */
+  .intro-bg {
+    object-position: 30% 55%;
+  }
+  .intro-credit {
+    right: 20px;
+    bottom: 26px;
+    font-size: 10.5px;
+  }
+  /* 글과 겹쳐 답답해지므로 좁은 화면에서는 뺀다 */
+  .intro .scroll-cue {
+    display: none;
+  }
+  .facts-band {
+    padding-top: 64px;
+    padding-bottom: 72px;
   }
   .exp-head {
     padding: 72px 18px 20px;
@@ -541,6 +782,14 @@ a.contact-item:hover {
     padding-bottom: 14vh;
   }
   .sub-title {
-    margin-top: 64px;
+    margin-top: 72px;
+  }
+  .pillars,
+  .addons {
+    margin-top: 48px;
+  }
+  .contact-grid,
+  .venue-cards {
+    margin-top: 48px;
   }
 }
