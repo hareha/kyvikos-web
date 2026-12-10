@@ -524,29 +524,27 @@ section[id] {
   color: var(--muted);
 }
 
-/* 고객사 — 흰 판 한 장. 칸마다 선을 그으면 모자란 자리가 빈 상자로 남는다. */
+/* 고객사 — 흰 판을 깔지 않고 로고만 떼서 어두운 지면에 바로 얹는다 */
 .clients {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: var(--s3) var(--s2);
-  margin-top: var(--s4);
-  padding: var(--s4) var(--s4) calc(var(--s4) + 4px);
-  background: #f4f4f1;
+  gap: var(--s4);
+  margin-top: var(--s5);
 }
 .clients > div {
   display: grid;
   place-items: center;
-  padding: var(--s2) var(--s2);
 }
+/* 세로로 긴 로고(APEC)가 혼자 작아지지 않도록 높이는 넉넉히, 가로는 칸 안으로 */
 .clients img {
-  max-width: 100%;
-  max-height: 34px;
+  max-width: 86%;
+  max-height: 52px;
   object-fit: contain;
-  filter: saturate(0.92);
-  transition: filter 0.3s;
+  opacity: 0.74;
+  transition: opacity 0.3s;
 }
 .clients > div:hover img {
-  filter: none;
+  opacity: 1;
 }
 
 /* ── 문의 ───────────────────────── */
@@ -691,9 +689,10 @@ a.contact-item:hover strong::after {
   }
   .clients {
     grid-template-columns: repeat(3, 1fr);
-    padding: var(--s3);
+    gap: var(--s4) var(--s3);
+    margin-top: var(--s4);
   }
   .clients img {
-    max-height: 26px;
+    max-height: 34px;
   }
 }

@@ -94,10 +94,8 @@ function renderClients() {
   const host = document.getElementById('clients');
   if (!host) return;
   const base = import.meta.env.BASE_URL;
-  const cells = CLIENTS.map(
-    (name, i) => `<div><img src="${base}images/site/clients/c${i + 1}.png" alt="${name}" loading="lazy" /></div>`,
-  );
-  // 마지막 줄의 남는 칸은 괘선 없이 비워 둔다(빈 상자로 보이지 않게)
-  while (cells.length % 5) cells.push('<div class="pad"></div>');
-  host.innerHTML = cells.join('');
+  // 흰 판 없이 어두운 지면에 바로 얹으려고 배경을 뺀 흰색 판본을 쓴다
+  host.innerHTML = CLIENTS.map(
+    (name, i) => `<div><img src="${base}images/site/clients-mono/c${i + 1}.png" alt="${name}" loading="lazy" /></div>`,
+  ).join('');
 }
