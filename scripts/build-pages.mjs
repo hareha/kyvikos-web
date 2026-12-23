@@ -124,16 +124,14 @@ const page = ({ root, current, title, desc, bodyAttrs = '', entry = 'page', main
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
     <meta name="description" content="${desc}" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
   </head>
   <body data-root="${root}"${bodyAttrs}>
     <header class="topbar">
-      <a class="logo" href="${root}">KYVIKOS</a>
+      <a class="logo" href="${root}">KYVIKOS<small>TECH-DRIVEN CREATIVE</small></a>
       <nav>
 ${NAV.map(([href, label]) => `        <a href="${root}${href}"${href === current ? ' class="current" aria-current="page"' : ''}>${label}</a>`).join('\n')}
       </nav>
@@ -169,6 +167,77 @@ ${over ? `        <div class="full-over shell">${over}</div>` : ''}
 ${tag ? `        <p class="full-tag">${tag}</p>` : ''}
       </section>`;
 
+/** 3D 투어. 무대 안쪽은 main.js 가 그대로 맡는다 */
+const stage = (root, title, line, shot) => `      <section id="experience">
+        <p class="stage-line shell">${line}</p>
+        <div class="stage">
+          <canvas id="scene" aria-label="${title} 3D 투어"></canvas>
+          <div id="hotspots"></div>
+
+          <div id="loader">
+            <div class="loader-inner">
+              <span class="loader-brand">KYVIKOS</span>
+              <span class="loader-sub">preVue · Digital Twin</span>
+              <div class="loader-bar"><i></i></div>
+            </div>
+          </div>
+
+          <section class="project panel" id="project">
+            <button class="project-toggle" type="button" aria-expanded="true" aria-label="프로젝트 정보 접기/펼치기">
+              <span class="eyebrow" id="project-eyebrow"></span>
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+            </button>
+            <h2 id="project-title"></h2>
+            <div class="project-detail">
+              <dl id="project-meta"></dl>
+              <p class="tech" id="project-tech"></p>
+              <div class="venues">
+                <span class="venues-label">다른 공간 둘러보기</span>
+                <div id="venues"></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="card panel" id="card" hidden>
+            <div class="card-media">
+              <img src="${root}images/${shot}.jpg" alt="" width="1600" height="1000" />
+              <div class="card-tabs">
+                <button data-source="sim" type="button">3D 시뮬레이션</button>
+                <button data-source="real" type="button">실제 현장</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"></h3>
+              <p class="card-desc"></p>
+            </div>
+            <button class="card-close" type="button" aria-label="닫기">×</button>
+          </aside>
+
+          <div class="dock">
+            <div class="mode panel" role="group" aria-label="보기 모드">
+              <i class="mode-thumb"></i>
+              <button data-mode="wire" type="button" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v18M4 7.5l8 4.5 8-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+                와이어프레임
+              </button>
+              <button data-mode="built" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="currentColor" /></svg>
+                실제 구현
+              </button>
+            </div>
+            <div class="views panel" id="views"></div>
+          </div>
+
+          <div class="zoom">
+            <button data-zoom="in" type="button" aria-label="확대">+</button>
+            <button data-zoom="out" type="button" aria-label="축소">−</button>
+          </div>
+
+          <div class="hint" id="hint">드래그해서 둘러보고, 핀을 눌러 시점을 이동해 보세요</div>
+        </div>
+        <div class="lightbox" id="lightbox" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1" /></div>
+      </section>`;
+
 /** 사실을 가로로 늘어놓은 띠 */
 const run = (cells, mod = '') => `          <dl class="run${mod ? ' ' + mod : ''}">
 ${cells.map(([k, v]) => `            <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
@@ -196,7 +265,8 @@ ${VENUES.map((v, i) => `            <li>
 /* ── 페이지 ───────────────────────── */
 
 const home = (root) => page({
-  root, current: '',
+  root, current: '', entry: 'tour',
+  bodyAttrs: ' data-mode="wire" data-venue="apec"',
   title: 'KYVIKOS, Tech-driven Creative',
   desc: '큐비크스는 디지털 트윈 preVue, AI, XR 기술로 전시·이벤트·행사 공간을 설계하고 구현합니다.',
   main: `${full({
@@ -205,6 +275,8 @@ const home = (root) => page({
     over: '<h1>기술로 설계하고, 경험으로 증명하며, 가치로 완성합니다.</h1>',
     tag: '2025 APEC CEO Summit 특별만찬, 경주 황룡원',
   })}
+
+${stage(root, 'APEC CEO Summit 특별만찬', '행사장을 실측해 3D로 옮긴 뒤, 무대와 동선을 여기서 확정합니다.', 'apec/sim-front')}
 
 ${index(root)}
 
@@ -450,75 +522,7 @@ ${run(meta.slice(2), 'run--wide run--long')}
         </div>
       </section>
 
-      <section id="experience">
-        <p class="stage-line shell">${v.place}을 실측해 그대로 3D로 옮겼습니다.</p>
-        <div class="stage">
-          <canvas id="scene" aria-label="${v.name} 3D 투어"></canvas>
-          <div id="hotspots"></div>
-
-          <div id="loader">
-            <div class="loader-inner">
-              <span class="loader-brand">KYVIKOS</span>
-              <span class="loader-sub">preVue · Digital Twin</span>
-              <div class="loader-bar"><i></i></div>
-            </div>
-          </div>
-
-          <section class="project panel" id="project">
-            <button class="project-toggle" type="button" aria-expanded="true" aria-label="프로젝트 정보 접기/펼치기">
-              <span class="eyebrow" id="project-eyebrow"></span>
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
-            </button>
-            <h2 id="project-title"></h2>
-            <div class="project-detail">
-              <dl id="project-meta"></dl>
-              <p class="tech" id="project-tech"></p>
-              <div class="venues">
-                <span class="venues-label">다른 공간 둘러보기</span>
-                <div id="venues"></div>
-              </div>
-            </div>
-          </section>
-
-          <aside class="card panel" id="card" hidden>
-            <div class="card-media">
-              <img src="${root}images/${v.sim[0]}.jpg" alt="" width="1600" height="1000" />
-              <div class="card-tabs">
-                <button data-source="sim" type="button">3D 시뮬레이션</button>
-                <button data-source="real" type="button">실제 현장</button>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3 class="card-title"></h3>
-              <p class="card-desc"></p>
-            </div>
-            <button class="card-close" type="button" aria-label="닫기">×</button>
-          </aside>
-
-          <div class="dock">
-            <div class="mode panel" role="group" aria-label="보기 모드">
-              <i class="mode-thumb"></i>
-              <button data-mode="wire" type="button" aria-pressed="true">
-                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v18M4 7.5l8 4.5 8-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
-                와이어프레임
-              </button>
-              <button data-mode="built" type="button" aria-pressed="false">
-                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="currentColor" /></svg>
-                실제 구현
-              </button>
-            </div>
-            <div class="views panel" id="views"></div>
-          </div>
-
-          <div class="zoom">
-            <button data-zoom="in" type="button" aria-label="확대">+</button>
-            <button data-zoom="out" type="button" aria-label="축소">−</button>
-          </div>
-
-          <div class="hint" id="hint">드래그해서 둘러보고, 핀을 눌러 시점을 이동해 보세요</div>
-        </div>
-        <div class="lightbox" id="lightbox" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1" /></div>
-      </section>
+${stage(root, v.name, `${v.place}을 실측해 그대로 3D로 옮겼습니다.`, v.sim[0])}
 
       <section class="twin">
         <figure>
