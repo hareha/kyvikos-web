@@ -124,6 +124,9 @@ const page = ({ root, current, title, desc, bodyAttrs = '', entry = 'page', main
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
     <meta name="description" content="${desc}" />
+    <link rel="icon" href="${root}images/site/logo/symbol-32.png" sizes="32x32" />
+    <link rel="icon" href="${root}images/site/logo/symbol-512.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="${root}images/site/logo/symbol-180.png" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
@@ -131,7 +134,9 @@ const page = ({ root, current, title, desc, bodyAttrs = '', entry = 'page', main
   </head>
   <body data-root="${root}"${bodyAttrs}>
     <header class="topbar">
-      <a class="logo" href="${root}">KYVIKOS<small>TECH-DRIVEN CREATIVE</small></a>
+      <a class="logo" href="${root}">
+        <img src="${root}images/site/logo/wordmark-light.png" alt="KYVIKOS" width="2201" height="241" />
+      </a>
       <nav>
 ${NAV.map(([href, label]) => `        <a href="${root}${href}"${href === current ? ' class="current" aria-current="page"' : ''}>${label}</a>`).join('\n')}
       </nav>
@@ -140,8 +145,8 @@ ${NAV.map(([href, label]) => `        <a href="${root}${href}"${href === current
 ${main}
       <footer class="site-footer">
         <div class="shell">
-          <p class="sign">주식회사 큐비크스</p>
-          <p class="sign-en">Tech-driven Design, Proven Experience, Creating Value.</p>
+          <p class="sign"><img src="${root}images/site/logo/wordmark-dark.png" alt="KYVIKOS" width="2201" height="241" /></p>
+          <p class="sign-en">주식회사 큐비크스 · Tech-driven Design, Proven Experience, Creating Value.</p>
           <dl class="run run--foot">
             <div><dt>주소</dt><dd>서울시 종로구 자하문로7길 43, 4층</dd></div>
             <div><dt>이메일</dt><dd><a href="mailto:info@kyvikos.com">info@kyvikos.com</a></dd></div>
@@ -176,7 +181,7 @@ const stage = (root, title, line, shot) => `      <section id="experience">
 
           <div id="loader">
             <div class="loader-inner">
-              <span class="loader-brand">KYVIKOS</span>
+              <span class="loader-brand"><img src="${root}images/site/logo/wordmark-light.png" alt="KYVIKOS" width="2201" height="241" /></span>
               <span class="loader-sub">preVue · Digital Twin</span>
               <div class="loader-bar"><i></i></div>
             </div>

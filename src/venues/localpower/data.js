@@ -1,6 +1,6 @@
 // LOCAL POWER 2025 홍콩 패션 in 서울 — 소개서 19~22p 기준
 export const project = {
-  eyebrow: 'PORTFOLIO · 2025',
+  eyebrow: '프로젝트 정보',
   title: 'LOCAL POWER 2025 <br />홍콩 패션 in 서울',
   meta: [
     ['클라이언트', '중화인민공화국 홍콩 특별행정구 (홍콩 정부)'],

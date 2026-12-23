@@ -1,6 +1,6 @@
 // 장미셸 바스키아 SEOUL 전시 — 소개서 11~14p 기준
 export const project = {
-  eyebrow: 'PORTFOLIO · EXHIBITION',
+  eyebrow: '프로젝트 정보',
   title: '장미셸 바스키아 <br />SEOUL 전시',
   meta: [
     ['클라이언트', '숨프로젝트'],

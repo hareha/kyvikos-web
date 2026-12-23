@@ -1,6 +1,6 @@
 // 현대자동차 1억대 생산기념 전시 — 소개서 7~10p 기준
 export const project = {
-  eyebrow: 'PORTFOLIO · EXHIBITION',
+  eyebrow: '프로젝트 정보',
   title: '현대자동차 <br />1억대 생산기념 전시',
   meta: [
     ['클라이언트', '현대자동차'],

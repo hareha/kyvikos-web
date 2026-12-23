@@ -382,7 +382,10 @@ function renderProject() {
   const { project } = venue;
   $('#project-eyebrow').textContent = project.eyebrow;
   $('#project-title').innerHTML = project.title;
-  $('#project-meta').innerHTML = project.meta.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  // 가운뎃점으로 이어 붙인 나열은 쉼표로 읽는다 (페이지 본문과 같은 표기)
+  $('#project-meta').innerHTML = project.meta
+    .map(([k, v]) => `<dt>${k}</dt><dd>${v.replace(/ · /g, ', ')}</dd>`)
+    .join('');
   $('#project-tech').innerHTML = project.tech;
   $('#venues').innerHTML = venues
     .filter((v) => v.id !== venue.id)

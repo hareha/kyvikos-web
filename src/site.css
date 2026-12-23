@@ -6,7 +6,6 @@
 /* Hallmark · waive 39b · button.hotspot sits inside #experience .stage and is a map pin on a 3D render, not a page control · a 44px pin would cover the thing it points at, and the user asked for that section to be left untouched */
 /* Hallmark · waive 83 · the four venues are the deliverable of an exhibition contractor, and each photograph is of a room this company actually built · a page that argued in type instead would be a page about rooms rather than the rooms, which is the one thing a visitor comes here to see */
 /* Hallmark · waive 59 · the gaps the gate counts are where a full-bleed photograph meets a sheet of paper, and a photograph that is the section has nothing to set it off with · the sheets themselves are 96px top and bottom, so paper against paper reads at 192 */
-/* Hallmark · answered 67 · .logo small is not a label but the second line of the company's own wordmark, set in Pretendard 500 at 0.2em exactly as the company sets it · the user restored this lockup by name after an earlier build replaced it, so it is brand, not a page device */
 /* Hallmark · answered atelier-air · the page already runs a three.js context in the 3D tour · the theme's WebGL air field is a still frame here, because a second context costs frames */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -58,22 +57,17 @@ body.onpaper .topbar {
   color: var(--color-ink);
   text-shadow: none;
 }
+/* 워드마크는 회사소개서의 로고 원본(흰색)을 쓰고, 종이 위에서는 뒤집는다 */
 .logo {
-  font-size: var(--text-md);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.32em;
-  text-decoration: none;
-  color: inherit;
-}
-.logo small {
   display: block;
-  white-space: nowrap;
-  margin-top: var(--space-3xs);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  opacity: 0.68;
+  line-height: 0;
+}
+.logo img {
+  width: auto;
+  height: 19px;
+}
+body.onpaper .logo img {
+  filter: invert(1);
 }
 .topbar nav {
   display: flex;
@@ -538,22 +532,22 @@ body.onpaper .topbar {
 /* 3D 투어 (무대 안쪽은 손대지 않는다) */
 #experience {
   position: relative;
-  padding-bottom: 22vh;
 }
 .stage-line {
   padding-block: var(--space-xl) var(--space-lg);
+  scroll-margin-top: var(--rail);
   font-size: var(--text-lead);
   color: var(--color-ink-2);
 }
+/* 화면보다 조금 낮게 잡아, 어느 위치에서 멈춰도 아래 조작 줄까지 다 보이게 한다 */
 .stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  height: clamp(520px, calc(100svh - 136px), 860px);
   overflow: hidden;
   background: var(--bg);
 }
 .stage .project {
-  max-height: calc(100% - 200px);
+  max-height: calc(100% - 180px);
 }
 
 /* 시뮬레이션과 현장, 맞물려 */
@@ -692,12 +686,14 @@ a[aria-disabled="true"] {
   background: var(--color-paper-3);
 }
 .sign {
-  font-size: var(--text-xl);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--tracking-display);
-  color: var(--color-ink);
+  line-height: 0;
+}
+.sign img {
+  width: auto;
+  height: 22px;
 }
 .sign-en {
+  margin-top: var(--space-md);
   margin-bottom: var(--space-2xl);
   font-size: var(--text-sm);
   color: var(--color-muted);
@@ -833,9 +829,8 @@ body.js.anim .rise.in {
 }
 
 @media (max-width: 40rem) {
-  /* 좁은 화면에서는 워드마크 한 줄만 */
-  .logo small {
-    display: none;
+  .logo img {
+    height: 16px;
   }
   .topbar nav {
     gap: var(--space-md);

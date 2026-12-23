@@ -1,6 +1,6 @@
 // APEC CEO Summit 특별만찬 — 소개서 15~18p 기준
 export const project = {
-  eyebrow: 'PORTFOLIO · 2025',
+  eyebrow: '프로젝트 정보',
   title: 'APEC CEO Summit <br />특별만찬',
   meta: [
     ['클라이언트', '대한상공회의소 · 주식회사 스피언스'],
