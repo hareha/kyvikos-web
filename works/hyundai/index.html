@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>현대자동차 1억대 생산기념 전시 · 주식회사 큐비크스</title>
-    <meta name="description" content="현대자동차 · 현대 모터스튜디오 도산. preVue로 실측 공간과 전시 오브제를 3D 모델링하고, 시뮬레이션 단계에서 레이아웃·조명·동선을 확정해 현장 수정을 최소화했습니다." />
+    <meta name="description" content="현대자동차, 현대 모터스튜디오 도산. preVue로 실측 공간과 전시 오브제를 3D 모델링하고, 시뮬레이션 단계에서 레이아웃·조명·동선을 확정해 현장 수정을 최소화했습니다." />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
@@ -14,40 +14,28 @@
   </head>
   <body data-root="../../" data-mode="wire" data-venue="hyundai">
     <header class="topbar">
-      <p class="banner">Tech-driven Creative</p>
-      <div class="bar">
-        <a class="logo" href="../../">KYVIKOS<small>주식회사 큐비크스</small></a>
-        <nav>
-          <a href="../../">홈</a>
-          <a href="../../about/">회사소개</a>
-          <a href="../../works/" class="current" aria-current="page">프로젝트</a>
-          <a href="../../services/">서비스</a>
-          <a href="../../contact/">문의</a>
-        </nav>
-        <a class="bar-mail" href="mailto:info@kyvikos.com">info@kyvikos.com</a>
-      </div>
+      <a class="logo" href="../../">KYVIKOS</a>
+      <nav>
+        <a href="../../works/" class="current" aria-current="page">프로젝트</a>
+        <a href="../../services/">서비스</a>
+        <a href="../../about/">회사소개</a>
+        <a href="../../contact/">문의</a>
+      </nav>
     </header>
     <main id="content">
-      <section class="poster">
-        <img class="poster-plate" src="../../images/hyundai/real-facade.jpg" alt="현대 모터스튜디오 도산 외관" width="1800" height="1350" />
-        <div class="container poster-inner">
-          <div class="stock poster-card rise">
-            <h1>현대자동차 1억대 생산기념 전시</h1>
-            <p class="lead">preVue로 실측 공간과 전시 오브제를 3D 모델링하고, 시뮬레이션 단계에서 레이아웃·조명·동선을 확정해 현장 수정을 최소화했습니다.</p>
-
-          </div>
-        </div>
-        <figcaption class="poster-label">
-          <span>현대자동차</span>
-          <span class="muted">현대 모터스튜디오 도산</span>
-        </figcaption>
+      <section class="full full--tall full--open">
+        <img src="../../images/hyundai/real-conveyor.jpg" alt="천장에 매달린 컨베이어 미니카" fetchpriority="high" width="1800" height="1200" />
+        <div class="full-over shell"><h1>현대자동차 1억대 생산기념 전시</h1></div>
+        <p class="full-tag">현대자동차, 현대 모터스튜디오 도산</p>
       </section>
 
-      <section id="brief">
-        <div class="container">
-          <dl class="ruled brief rise">
+      <section class="sheet sheet--brief">
+        <div class="shell">
+          <dl class="run run--wide">
             <div><dt>클라이언트</dt><dd>현대자동차</dd></div>
             <div><dt>장소</dt><dd>현대 모터스튜디오 도산</dd></div>
+          </dl>
+          <dl class="run run--wide run--long">
             <div><dt>과제</dt><dd>글로벌 누적 1억대 생산을 기념하는 전시 공간 구현, 브랜드 헤리티지와 미래 비전을 동시에 전달</dd></div>
             <div><dt>수행 범위</dt><dd>공간 기획, 3D 시뮬레이션, 전시 시공</dd></div>
           </dl>
@@ -55,13 +43,7 @@
       </section>
 
       <section id="experience">
-        <div class="container exp-head">
-          <h2 class="rise">이 공간을 3D로 둘러보세요</h2>
-          <p class="lead rise">
-            현대 모터스튜디오 도산을 실측해 그대로 3D로 옮겼습니다.
-            <b>와이어프레임</b>과 <b>실제 구현</b>을 전환하고, 핀을 눌러 시점을 옮겨 보세요.
-          </p>
-        </div>
+        <p class="stage-line shell">현대 모터스튜디오 도산을 실측해 그대로 3D로 옮겼습니다.</p>
         <div class="stage">
           <canvas id="scene" aria-label="현대자동차 1억대 생산기념 전시 3D 투어"></canvas>
           <div id="hotspots"></div>
@@ -79,7 +61,7 @@
               <span class="eyebrow" id="project-eyebrow"></span>
               <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
             </button>
-            <h3 id="project-title"></h3>
+            <h2 id="project-title"></h2>
             <div class="project-detail">
               <dl id="project-meta"></dl>
               <p class="tech" id="project-tech"></p>
@@ -99,7 +81,7 @@
               </div>
             </div>
             <div class="card-body">
-              <h4 class="card-title"></h4>
+              <h3 class="card-title"></h3>
               <p class="card-desc"></p>
             </div>
             <button class="card-close" type="button" aria-label="닫기">×</button>
@@ -130,67 +112,55 @@
         <div class="lightbox" id="lightbox" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1" /></div>
       </section>
 
-      <section id="pair" class="band">
-        <div class="container">
-          <div class="head rise">
-            <h2>시뮬레이션과 현장</h2>
-
-          </div>
-          <div class="pair rise">
-            <figure>
-              <span class="print"><img src="../../images/hyundai/sim-atrium.jpg" alt="전시장 아트리움을 3D로 옮긴 preVue 시뮬레이션" loading="lazy" width="1600" height="1000" /></span>
-              <figcaption>3D 시뮬레이션</figcaption>
-            </figure>
-            <figure>
-              <span class="print"><img src="../../images/hyundai/real-conveyor.jpg" alt="천장에 매달린 컨베이어 미니카" loading="lazy" width="1600" height="1000" /></span>
-              <figcaption>실제 현장</figcaption>
-            </figure>
-          </div>
-        </div>
+      <section class="twin">
+        <figure>
+          <img src="../../images/hyundai/sim-atrium.jpg" alt="전시장 아트리움을 3D로 옮긴 preVue 시뮬레이션" loading="lazy" width="1600" height="1000" />
+          <figcaption>3D 시뮬레이션</figcaption>
+        </figure>
+        <figure>
+          <img src="../../images/hyundai/real-facade.jpg" alt="현대 모터스튜디오 도산 외관" loading="lazy" width="1600" height="1000" />
+          <figcaption>실제 현장</figcaption>
+        </figure>
       </section>
 
-      <section id="gallery">
-        <div class="container">
-          <div class="head rise">
-            <h2>현장</h2>
+      <section class="full">
+        <img src="../../images/hyundai/real-pony.jpg" alt="1억 대째 생산을 알리는 아치와 포니" loading="lazy" width="1800" height="1200" />
 
-          </div>
-          <div class="strip rise">
+        <p class="full-tag">1억 대째 생산을 알리는 아치와 포니</p>
+      </section>
+
+      <section class="sheet">
+        <div class="shell">
+          <div class="pair-small">
             <figure>
-              <span class="print"><img src="../../images/hyundai/real-pony.jpg" alt="1억 대째 생산을 알리는 아치와 포니" loading="lazy" width="1600" height="900" /></span>
-              <figcaption>1억 대째 생산을 알리는 아치와 포니</figcaption>
-            </figure>
-            <figure>
-              <span class="print"><img src="../../images/hyundai/real-elantra.jpg" alt="엘란트라와 전시 벽면" loading="lazy" width="1600" height="900" /></span>
+              <img src="../../images/hyundai/real-elantra.jpg" alt="엘란트라와 전시 벽면" loading="lazy" width="1600" height="1066" />
               <figcaption>엘란트라와 전시 벽면</figcaption>
             </figure>
             <figure>
-              <span class="print"><img src="../../images/hyundai/real-archive.jpg" alt="브랜드 아카이브 진열대" loading="lazy" width="1600" height="900" /></span>
+              <img src="../../images/hyundai/real-archive.jpg" alt="브랜드 아카이브 진열대" loading="lazy" width="1600" height="1066" />
               <figcaption>브랜드 아카이브 진열대</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section id="next" class="band">
-        <div class="container">
-          <a class="next-work rise" href="../../works/basquiat/">
-            <span class="next-label">다음 프로젝트</span>
-            <span class="next-name">장미셸 바스키아 SEOUL 전시</span>
-            <span class="next-fact muted">숨프로젝트, 동대문디자인플라자</span>
-          </a>
-        </div>
-      </section>
+      <a class="full full--tall full--link full--next" href="../../works/basquiat/">
+        <img src="../../images/basquiat/real-gallery.jpg" alt="작품이 걸린 전시실" loading="lazy" width="1800" height="1200" />
+        <span class="full-over shell">
+          <span class="over-kicker">다음 프로젝트</span>
+          <span class="over-name">장미셸 바스키아 SEOUL 전시</span>
+        </span>
+      </a>
       <footer class="site-footer">
-        <div class="container">
-          <p class="sign">주식회사 큐비크스<span class="pencil">Tech-driven Design, Proven Experience, Creating Value.</span><span>서울시 종로구 자하문로7길 43, 4층</span></p>
-          <nav class="foot-nav" aria-label="페이지 안내">
-            <a href="../../about/">회사소개</a>
-            <a href="../../works/">프로젝트</a>
-            <a href="../../services/">서비스</a>
-            <a href="../../contact/">문의</a>
-            <a href="mailto:info@kyvikos.com">info@kyvikos.com</a>
-          </nav>
+        <div class="shell">
+          <p class="sign">주식회사 큐비크스</p>
+          <p class="sign-en">Tech-driven Design, Proven Experience, Creating Value.</p>
+          <dl class="run run--foot">
+            <div><dt>주소</dt><dd>서울시 종로구 자하문로7길 43, 4층</dd></div>
+            <div><dt>이메일</dt><dd><a href="mailto:info@kyvikos.com">info@kyvikos.com</a></dd></div>
+            <div><dt>웹사이트</dt><dd>www.kyvikos.com</dd></div>
+            <div><dt>설립</dt><dd>2023년</dd></div>
+          </dl>
           <p class="colophon">
             <span>© 2026 주식회사 큐비크스</span>
             <button type="button" data-scroll-top>맨 위로</button>

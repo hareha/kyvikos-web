@@ -1,8 +1,13 @@
 /**
  * 페이지 생성기.
  *
- * 사이트는 한 장짜리 스크롤이 아니라 여러 페이지다. 머리글·푸터·프로젝트 자료가
- * 페이지마다 복사되면 금방 어긋나므로, 모든 HTML 을 여기서 한 번에 찍어 낸다.
+ * 짜임은 네 가지뿐이다.
+ *   full    사진이 화면을 가득 채우고, 글은 사진 위에 한 줄
+ *   index   줄줄이 늘어선 목록 자체가 화면. 줄에 손을 얹으면 그 사진이 뜬다
+ *   run     사실을 가로로 늘어놓은 띠. 세로로 쌓은 표가 아니다
+ *   sheet   종이 한 장. 한 줄짜리 제목 아래 덩어리 하나
+ *
+ * 제목 밑에 설명문단을 또 쌓는 짜임은 쓰지 않는다.
  * 프로젝트 네 건의 글은 src/venues/<id>/data.js 가 원본이다.
  *
  *   node scripts/build-pages.mjs
@@ -20,19 +25,17 @@ const VENUES = [
   {
     id: 'apec',
     name: 'APEC CEO Summit 특별만찬',
-    client: '대한상공회의소, 주식회사 스피언스',
+    client: '대한상공회의소',
     place: '경주 황룡원',
     year: '2025',
-    hero: 'real-terrace',
-    heroAlt: '밤의 경주 황룡원 잔디밭에 차려진 APEC CEO Summit 특별만찬',
-    card: 'real-drone',
-    sim: 'sim-front',
-    real: 'real-drone',
-    pairAlt: ['만찬장 무대와 객석을 3D로 옮긴 preVue 시뮬레이션', '행사 당일 상공에서 내려다본 만찬장'],
-    gallery: [
-      ['real-show', '밤의 황룡원과 만찬장'],
-      ['real-table', '무대 화면과 만찬 객석'],
-      ['real-foh', '중계와 음향을 맡은 FOH'],
+    hero: ['apec/real-drone', '행사 당일 상공에서 내려다본 황룡원 만찬장'],
+    peek: 'apec/real-drone',
+    sim: ['apec/sim-front', '만찬장 무대와 객석을 3D로 옮긴 preVue 시뮬레이션'],
+    real: ['apec/real-show', '밤의 황룡원과 무대'],
+    big: ['apec/real-table', '무대 화면과 만찬 객석'],
+    small: [
+      ['apec/real-terrace', '귀빈동 테라스에서 내려다본 만찬장'],
+      ['apec/real-foh', '중계와 음향을 맡은 FOH'],
     ],
   },
   {
@@ -41,16 +44,14 @@ const VENUES = [
     client: '현대자동차',
     place: '현대 모터스튜디오 도산',
     year: '2025',
-    hero: 'real-facade',
-    heroAlt: '현대 모터스튜디오 도산 외관',
-    card: 'sim-atrium',
-    sim: 'sim-atrium',
-    real: 'real-conveyor',
-    pairAlt: ['전시장 아트리움을 3D로 옮긴 preVue 시뮬레이션', '천장에 매달린 컨베이어 미니카'],
-    gallery: [
-      ['real-pony', '1억 대째 생산을 알리는 아치와 포니'],
-      ['real-elantra', '엘란트라와 전시 벽면'],
-      ['real-archive', '브랜드 아카이브 진열대'],
+    hero: ['hyundai/real-conveyor', '천장에 매달린 컨베이어 미니카'],
+    peek: 'hyundai/sim-atrium',
+    sim: ['hyundai/sim-atrium', '전시장 아트리움을 3D로 옮긴 preVue 시뮬레이션'],
+    real: ['hyundai/real-facade', '현대 모터스튜디오 도산 외관'],
+    big: ['hyundai/real-pony', '1억 대째 생산을 알리는 아치와 포니'],
+    small: [
+      ['hyundai/real-elantra', '엘란트라와 전시 벽면'],
+      ['hyundai/real-archive', '브랜드 아카이브 진열대'],
     ],
   },
   {
@@ -59,16 +60,14 @@ const VENUES = [
     client: '숨프로젝트',
     place: '동대문디자인플라자',
     year: '2025',
-    hero: 'real-intro',
-    heroAlt: '바스키아 전시 도입부',
-    card: 'real-gallery',
-    sim: 'sim-entrance',
-    real: 'real-gallery',
-    pairAlt: ['전시 입구를 3D로 옮긴 preVue 시뮬레이션', '작품이 걸린 전시실'],
-    gallery: [
-      ['real-corridor', '영상이 흐르는 전시 복도'],
-      ['real-media', '미디어아트 상영 구역'],
-      ['real-poster', '전시 포스터'],
+    hero: ['basquiat/real-gallery', '작품이 걸린 전시실'],
+    peek: 'basquiat/real-gallery',
+    sim: ['basquiat/sim-entrance', '전시 입구를 3D로 옮긴 preVue 시뮬레이션'],
+    real: ['basquiat/real-intro', '전시 도입부'],
+    big: ['basquiat/real-corridor', '영상이 흐르는 전시 복도'],
+    small: [
+      ['basquiat/real-media', '미디어아트 상영 구역'],
+      ['basquiat/real-poster', '전시 포스터'],
     ],
   },
   {
@@ -77,16 +76,14 @@ const VENUES = [
     client: '홍콩 특별행정구 정부',
     place: '성수동 세원정밀 창고',
     year: '2025',
-    hero: 'real-entrance',
-    heroAlt: 'LOCAL POWER 전시장 입구',
-    card: 'real-runway',
-    sim: 'sim-runway',
-    real: 'real-runway',
-    pairAlt: ['런웨이를 3D로 옮긴 preVue 시뮬레이션', '패션쇼가 진행 중인 런웨이'],
-    gallery: [
-      ['real-exhibit', '마네킹에 입힌 의상 전시'],
-      ['real-photowall', '홍콩 간판으로 꾸민 포토월'],
-      ['real-curtain', '커튼으로 두른 의상 전시 무대'],
+    hero: ['localpower/real-runway', '패션쇼가 진행 중인 런웨이'],
+    peek: 'localpower/real-runway',
+    sim: ['localpower/sim-runway', '런웨이를 3D로 옮긴 preVue 시뮬레이션'],
+    real: ['localpower/real-entrance', '전시장 입구'],
+    big: ['localpower/real-curtain', '커튼으로 두른 의상 전시 무대'],
+    small: [
+      ['localpower/real-exhibit', '마네킹에 입힌 의상 전시'],
+      ['localpower/real-photowall', '홍콩 간판으로 꾸민 포토월'],
     ],
   },
 ];
@@ -112,10 +109,9 @@ const LEDGER = [
 ];
 
 const NAV = [
-  ['', '홈'],
-  ['about/', '회사소개'],
   ['works/', '프로젝트'],
   ['services/', '서비스'],
+  ['about/', '회사소개'],
   ['contact/', '문의'],
 ];
 
@@ -136,133 +132,147 @@ const page = ({ root, current, title, desc, bodyAttrs = '', entry = 'page', main
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" />
   </head>
   <body data-root="${root}"${bodyAttrs}>
-${topbar(root, current)}
+    <header class="topbar">
+      <a class="logo" href="${root}">KYVIKOS</a>
+      <nav>
+${NAV.map(([href, label]) => `        <a href="${root}${href}"${href === current ? ' class="current" aria-current="page"' : ''}>${label}</a>`).join('\n')}
+      </nav>
+    </header>
     <main id="content">
 ${main}
-${footer(root)}
+      <footer class="site-footer">
+        <div class="shell">
+          <p class="sign">주식회사 큐비크스</p>
+          <p class="sign-en">Tech-driven Design, Proven Experience, Creating Value.</p>
+          <dl class="run run--foot">
+            <div><dt>주소</dt><dd>서울시 종로구 자하문로7길 43, 4층</dd></div>
+            <div><dt>이메일</dt><dd><a href="mailto:info@kyvikos.com">info@kyvikos.com</a></dd></div>
+            <div><dt>웹사이트</dt><dd>www.kyvikos.com</dd></div>
+            <div><dt>설립</dt><dd>2023년</dd></div>
+          </dl>
+          <p class="colophon">
+            <span>© 2026 주식회사 큐비크스</span>
+            <button type="button" data-scroll-top>맨 위로</button>
+          </p>
+        </div>
+      </footer>
     </main>
     <script type="module" src="/src/${entry}.js"></script>
   </body>
 </html>
 `;
 
-const topbar = (root, current) => `    <header class="topbar">
-      <p class="banner">Tech-driven Creative</p>
-      <div class="bar">
-        <a class="logo" href="${root}">KYVIKOS<small>주식회사 큐비크스</small></a>
-        <nav>
-${NAV.map(([href, label]) => `          <a href="${root}${href}"${href === current ? ' class="current" aria-current="page"' : ''}>${label}</a>`).join('\n')}
-        </nav>
-        <a class="bar-mail" href="mailto:info@kyvikos.com">info@kyvikos.com</a>
-      </div>
-    </header>`;
-
-const footer = (root) => `      <footer class="site-footer">
-        <div class="container">
-          <p class="sign">주식회사 큐비크스<span class="pencil">Tech-driven Design, Proven Experience, Creating Value.</span><span>서울시 종로구 자하문로7길 43, 4층</span></p>
-          <nav class="foot-nav" aria-label="페이지 안내">
-${NAV.slice(1).map(([href, label]) => `            <a href="${root}${href}">${label}</a>`).join('\n')}
-            <a href="mailto:info@kyvikos.com">info@kyvikos.com</a>
-          </nav>
-          <p class="colophon">
-            <span>© 2026 주식회사 큐비크스</span>
-            <button type="button" data-scroll-top>맨 위로</button>
-          </p>
-        </div>
-      </footer>`;
-
-/** 사진 한 장 위에 무명천 카드를 얹은 표제부 */
-const poster = ({ root, img, alt, h1, lead, action, label }) => `      <section class="poster${label ? '' : ' poster--short'}">
-        <img class="poster-plate" src="${root}images/${img}.jpg" alt="${alt}" width="1800" height="1350" />
-        <div class="container poster-inner">
-          <div class="stock poster-card rise">
-            <h1>${h1}</h1>
-${lead ? `            <p class="lead">${lead}</p>` : ''}
-${action ? `            <a class="btn" href="${action[0]}">${action[1]}</a>` : ''}
-          </div>
-        </div>
-${label ? `        <figcaption class="poster-label">
-          <span>${label[0]}</span>
-          <span class="muted">${label[1]}</span>
-        </figcaption>` : ''}
+/** 사진이 화면을 가득 채우고, 글은 사진 위에 한 줄 */
+const full = ({ root, img, alt, over, tag, mod = '', tall = true, first = false }) => `      <section class="full${tall ? ' full--tall' : ''}${mod ? ' ' + mod : ''}">
+        <img src="${root}images/${img}.jpg" alt="${alt}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} width="1800" height="1200" />
+${over ? `        <div class="full-over shell">${over}</div>` : ''}
+${tag ? `        <p class="full-tag">${tag}</p>` : ''}
       </section>`;
 
-/** 매트에 끼워 벽에 건 인화물 */
-const work = (root, v, lead = false, first = false) => `          <a class="work${lead ? ' work--lead' : ''}" href="${root}works/${v.id}/">
-            <span class="print">
-              <img src="${root}images/${v.id}/${v.card}.jpg" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} width="1600" height="900" />
-            </span>
-            <span class="wall">
-              <span class="wall-name">${v.name}</span>
-              <span class="wall-fact">${v.client}</span>
-              <span class="wall-fact muted">${v.place}</span>
-            </span>
-          </a>`;
-
-const ruled = (rows, cls = '') => `          <dl class="ruled ${cls} rise">
-${rows.map(([dt, dd]) => `            <div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('\n')}
+/** 사실을 가로로 늘어놓은 띠 */
+const run = (cells, mod = '') => `          <dl class="run${mod ? ' ' + mod : ''}">
+${cells.map(([k, v]) => `            <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
           </dl>`;
 
-const head = (h2, lead) => `          <div class="head rise">
-            <h2>${h2}</h2>
-${lead ? `            <p class="lead">${lead}</p>` : ''}
-          </div>`;
+/** 목록 그 자체가 화면 */
+const index = (root, head = 'h2') => `      <section class="index-wrap">
+        <${head} class="line shell">프로젝트</${head}>
+        <div class="index shell">
+          <div class="index-peek" aria-hidden="true">
+${VENUES.map((v, i) => `            <img src="${root}images/${v.peek}.jpg" alt="" loading="lazy" data-peek="${i}"${i === 0 ? ' class="on"' : ''} width="1600" height="1000" />`).join('\n')}
+          </div>
+          <ol class="index-rows">
+${VENUES.map((v, i) => `            <li>
+              <a href="${root}works/${v.id}/" data-peek="${i}">
+                <span class="row-name">${v.name}</span>
+                <span class="row-meta">${v.client}<i>${v.place}</i></span>
+                <span class="row-year">${v.year}</span>
+              </a>
+            </li>`).join('\n')}
+          </ol>
+        </div>
+      </section>`;
 
 /* ── 페이지 ───────────────────────── */
 
 const home = (root) => page({
-  root, current: '', entry: 'page',
+  root, current: '',
   title: 'KYVIKOS, Tech-driven Creative',
   desc: '큐비크스는 디지털 트윈 preVue, AI, XR 기술로 전시·이벤트·행사 공간을 설계하고 구현합니다.',
-  main: `${poster({
-    root, img: 'apec/real-terrace', alt: VENUES[0].heroAlt,
-    h1: '기술로 설계하고,<br />경험으로 증명하며,<br />가치로 완성합니다.',
-    lead: '큐비크스는 모든 프로젝트에 3D 시뮬레이션, AI, XR 기술을 과감하게 투입합니다. 기술로 경험의 품질을 바꾸는 기업입니다.',
-    action: [`${root}works/`, '수행한 공간 보기'],
-    label: ['2025 APEC CEO Summit 특별만찬', '경주 황룡원'],
+  main: `${full({
+    root, img: 'apec/real-terrace', alt: '밤의 경주 황룡원 잔디밭에 차려진 APEC CEO Summit 특별만찬',
+    first: true, mod: 'full--open',
+    over: '<h1>기술로 설계하고, 경험으로 증명하며, 가치로 완성합니다.</h1>',
+    tag: '2025 APEC CEO Summit 특별만찬, 경주 황룡원',
   })}
 
-      <section id="works">
-        <div class="container">
-${head('3D로 둘러보는 주요 실적', '프로젝트를 누르면 그 공간을 3D 투어로 둘러볼 수 있습니다.')}
-          <div class="hang rise">
-${VENUES.map((v, i) => work(root, v, i === 0, i === 0)).join('\n')}
+${index(root)}
+
+      <section class="sheet sheet--tint">
+        <div class="shell">
+          <h2 class="line">사업 부문</h2>
+          <div class="trio">
+${PILLARS.map(([t, d]) => `            <div>
+              <h3>${t}</h3>
+              <p>${d}</p>
+            </div>`).join('\n')}
           </div>
         </div>
       </section>
 
-      <section id="what" class="band">
-        <div class="container">
-          <article class="split split--wide rise">
-            <div class="split-text">
-              <h2>사업 부문</h2>
-              <p>
-                전시, IT, 콘텐츠 영역의 경계를 허무는 큐비크스만의 통합 솔루션으로
-                독보적인 기술력과 크리에이티브를 융합하여 고객의 브랜드 가치를 극대화합니다.
-              </p>
-${ruled(PILLARS, 'pillars')}
-              <a class="btn" href="${root}services/">서비스 자세히 보기</a>
-            </div>
-            <figure class="split-visual">
-              <span class="print">
-                <img src="${root}images/apec/sim-front.jpg" alt="APEC 특별만찬 무대와 객석을 3D로 옮긴 preVue 시뮬레이션" loading="lazy" width="1600" height="1000" />
-              </span>
-              <figcaption>preVue, 디지털 트윈</figcaption>
-            </figure>
-          </article>
+      <section class="pitch">
+        <div class="pitch-text">
+          <p class="say">큐비크스는 모든 프로젝트에 3D 시뮬레이션, AI, XR 기술을 과감하게 투입합니다.</p>
+          <a class="btn" href="${root}services/">서비스 보기</a>
+        </div>
+        <figure class="pitch-shot">
+          <img src="${root}images/apec/sim-front.jpg" alt="APEC 특별만찬 무대와 객석을 3D로 옮긴 preVue 시뮬레이션" loading="lazy" width="1600" height="1000" />
+          <figcaption>preVue, 디지털 트윈</figcaption>
+        </figure>
+      </section>
+
+      <a class="full full--link full--low" href="${root}contact/">
+        <img src="${root}images/hyundai/real-facade.jpg" alt="밤의 현대 모터스튜디오 도산 외관" loading="lazy" width="1800" height="1200" />
+        <span class="full-over shell">
+          <span class="over-name">프로젝트를 상담해 보세요</span>
+          <span class="over-meta">info@kyvikos.com</span>
+        </span>
+      </a>`,
+});
+
+const works = (root) => page({
+  root, current: 'works/',
+  title: '프로젝트 · 주식회사 큐비크스',
+  desc: 'APEC 특별만찬, 현대자동차 전시, 바스키아 서울전, LOCAL POWER 패션쇼. 큐비크스가 만든 공간을 3D로 둘러보세요.',
+  main: `${VENUES.map((v, i) => `      <a class="full full--tall full--link${i === 0 ? ' full--open' : ''}" href="${root}works/${v.id}/">
+        <img src="${root}images/${v.hero[0]}.jpg" alt="${v.hero[1]}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} width="1800" height="1200" />
+        <span class="full-over shell">
+          <span class="over-name">${v.name}</span>
+          <span class="over-meta">${v.client}<i>${v.place}</i></span>
+        </span>
+        <span class="full-tag">${v.year}</span>
+      </a>`).join('\n\n')}
+
+      <section class="sheet">
+        <div class="shell">
+          <h2 class="line">그 외 실적</h2>
+          <dl class="ledger">
+${LEDGER.map(([dt, items]) => `            <div>
+              <dt>${dt}</dt>
+              <dd>
+                <ul>
+${items.map((i) => `                  <li>${i}</li>`).join('\n')}
+                </ul>
+              </dd>
+            </div>`).join('\n')}
+          </dl>
         </div>
       </section>
 
-      <section id="ask">
-        <div class="container">
-          <div class="ask rise">
-            <h2>프로젝트를 상담해 보세요</h2>
-            <a class="ask-mail" href="mailto:info@kyvikos.com">info@kyvikos.com</a>
-            <dl class="ruled ask-facts">
-              <div><dt>주소</dt><dd>서울시 종로구 자하문로7길 43, 4층<span class="muted">누하동</span></dd></div>
-              <div><dt>웹사이트</dt><dd>www.kyvikos.com<span class="muted">Kyvikos Co., Ltd.</span></dd></div>
-            </dl>
-          </div>
+      <section class="sheet sheet--tint">
+        <div class="shell">
+          <h2 class="line">주요 고객사</h2>
+          <div class="clients" id="clients"></div>
         </div>
       </section>`,
 });
@@ -271,68 +281,44 @@ const about = (root) => page({
   root, current: 'about/',
   title: '회사소개 · 주식회사 큐비크스',
   desc: '2023년 설립. 전시, IT, 콘텐츠를 한 팀에서 기획하고 구현하는 주식회사 큐비크스를 소개합니다.',
-  main: `${poster({
-    root, img: 'basquiat/real-intro', alt: '바스키아 전시 도입부',
-    h1: '기술로 설계하고,<br />경험으로 증명하며,<br />가치로 완성합니다.',
-    lead: '큐비크스는 모든 프로젝트에 3D 시뮬레이션, AI, XR 기술을 과감하게 투입합니다. 기술로 경험의 품질을 바꾸는 기업입니다.',
+  main: `${full({
+    root, img: 'localpower/real-curtain', alt: '커튼으로 두른 의상 전시 무대', first: true, mod: 'full--open',
+    over: '<h1>기술로 설계하고, 경험으로 증명하며, 가치로 완성합니다.</h1>',
+    tag: 'LOCAL POWER 2025 홍콩 패션 in 서울, 성수동',
   })}
 
-      <section id="particulars">
-        <div class="container">
-${head('회사 개요')}
-${ruled([
-    ['회사명', '주식회사 큐비크스<span class="muted">Kyvikos Co., Ltd.</span>'],
+      <section class="sheet">
+        <div class="shell">
+${run([
+    ['회사명', '주식회사 큐비크스'],
     ['설립', '2023년'],
-    ['주소', '서울시 종로구 자하문로7길 43, 4층<span class="muted">누하동</span>'],
-    ['주요 서비스', '행사, 이벤트, 전시<span class="muted">IT 솔루션, 디지털 기술</span><span class="muted">미디어, 콘텐츠 제작</span>'],
-  ])}
+    ['주소', '서울시 종로구 자하문로7길 43, 4층'],
+    ['주요 서비스', '행사, 이벤트, 전시, IT 솔루션, 미디어, 콘텐츠'],
+  ], 'run--wide')}
         </div>
       </section>
 
-      <section id="pillars" class="band">
-        <div class="container">
-${head('사업 부문', '전시, IT, 콘텐츠 영역의 경계를 허무는 큐비크스만의 통합 솔루션으로 독보적인 기술력과 크리에이티브를 융합하여 고객의 브랜드 가치를 극대화합니다.')}
-${ruled(PILLARS, 'pillars')}
-        </div>
-      </section>
-
-      <section id="clients-sec">
-        <div class="container">
-${head('주요 고객사')}
-          <div class="clients rise" id="clients"></div>
-        </div>
-      </section>`,
-});
-
-const works = (root) => page({
-  root, current: 'works/',
-  title: '프로젝트 · 주식회사 큐비크스',
-  desc: 'APEC 특별만찬, 현대자동차 전시, 바스키아 서울전, LOCAL POWER 패션쇼. 큐비크스가 만든 공간을 3D로 둘러보세요.',
-  main: `      <section id="index">
-        <div class="container">
-${head('수행한 공간', '네 건은 실측 그대로 3D로 옮겨 두었습니다. 프로젝트를 누르면 그 공간을 직접 둘러볼 수 있습니다.')}
-          <div class="hang hang--all rise">
-${VENUES.map((v, i) => work(root, v, false, i === 0)).join('\n')}
+      <section class="sheet sheet--tint">
+        <div class="shell">
+          <h2 class="line">사업 부문</h2>
+          <div class="trio">
+${PILLARS.map(([t, d]) => `            <div>
+              <h3>${t}</h3>
+              <p>${d}</p>
+            </div>`).join('\n')}
           </div>
         </div>
       </section>
 
-      <section id="ledger" class="band">
-        <div class="container">
-          <h2 class="rise sub">그 외 실적</h2>
-          <dl class="ruled ledger rise">
-${LEDGER.map(([dt, items]) => `            <div>
-              <dt>${dt}</dt>
-              <dd>
-                <ul${items.length === 3 ? ' class="one"' : ''}>
-${items.map((i) => `                  <li>${i}</li>`).join('\n')}
-                </ul>
-              </dd>
-            </div>`).join('\n')}
-          </dl>
+${full({
+    root, img: 'hyundai/real-archive', alt: '브랜드 아카이브 진열대', tall: false,
+    tag: '현대자동차 1억대 생산기념 전시, 현대 모터스튜디오 도산',
+  })}
 
-          <h2 class="rise sub clients-head">주요 고객사</h2>
-          <div class="clients rise" id="clients"></div>
+      <section class="sheet">
+        <div class="shell">
+          <h2 class="line">주요 고객사</h2>
+          <div class="clients" id="clients"></div>
         </div>
       </section>`,
 });
@@ -341,83 +327,80 @@ const services = (root) => page({
   root, current: 'services/',
   title: '서비스 · 주식회사 큐비크스',
   desc: '디지털 트윈 preVue, 이동식 몰입 공간 &BOX, ESG 이벤트 GREEN CHAIN, PROJECT 9.99.',
-  main: `      <section id="pillars">
-        <div class="container">
-${head('사업 부문', '전시, IT, 콘텐츠 영역의 경계를 허무는 큐비크스만의 통합 솔루션으로 독보적인 기술력과 크리에이티브를 융합하여 고객의 브랜드 가치를 극대화합니다.')}
-${ruled(PILLARS, 'pillars')}
+  main: `      <section class="sheet sheet--open">
+        <div class="shell">
+          <h1 class="line">사업 부문</h1>
+          <div class="trio">
+${PILLARS.map(([t, d]) => `            <div>
+              <h2>${t}</h2>
+              <p>${d}</p>
+            </div>`).join('\n')}
+          </div>
         </div>
       </section>
 
-      <section id="prevue" class="band">
-        <div class="container">
-          <article class="split rise">
-            <div class="split-text">
-              <h2>디지털 트윈으로 미리 보는 이벤트 공간</h2>
-              <p>
-                실측 공간과 전시 오브제를 3D로 옮겨, 레이아웃과 조명, 동선을 시뮬레이션 단계에서 확정합니다.
-                현장 수정이 줄고, 클라이언트는 완성된 모습을 미리 확인할 수 있습니다.
-              </p>
-              <a class="btn" href="${root}works/apec/">APEC 만찬장을 3D로 둘러보기</a>
-            </div>
-            <figure class="split-visual">
-              <span class="print">
-                <img src="${root}images/apec/sim-front.jpg" alt="APEC 특별만찬 무대와 객석을 3D로 옮긴 preVue 시뮬레이션" fetchpriority="high" width="1600" height="1000" />
-              </span>
-              <figcaption>preVue, 디지털 트윈</figcaption>
-            </figure>
-          </article>
+${full({
+    root, img: 'apec/sim-front', alt: 'APEC 특별만찬 무대와 객석을 3D로 옮긴 preVue 시뮬레이션',
+    over: '<h2>디지털 트윈으로 미리 보는 이벤트 공간</h2>',
+    tag: 'preVue, 디지털 트윈',
+  })}
+
+      <section class="sheet">
+        <div class="shell aside">
+          <p>
+            실측 공간과 전시 오브제를 3D로 옮겨, 레이아웃과 조명, 동선을 시뮬레이션 단계에서 확정합니다.
+            현장 수정이 줄고, 클라이언트는 완성된 모습을 미리 확인할 수 있습니다.
+          </p>
+          <a class="btn" href="${root}works/apec/">APEC 만찬장을 3D로 둘러보기</a>
         </div>
       </section>
 
-      <section id="andbox">
-        <div class="container">
-          <article class="split split--mirror rise">
-            <div class="split-text">
-              <h2>이동 가능한 몰입형 공간</h2>
-              <p>
-                3~4면 LED와 첨단 기술로 완성한 맞춤형 이동식 몰입 공간입니다.
-                빠른 설치부터 ESG, 안전까지 갖춰 최적의 전시를 구현합니다.
-              </p>
-${ruled([
+${full({
+    root, img: 'site/andbox-1', alt: '4면 LED를 두른 이동식 몰입 공간 &amp;BOX의 3D 이미지', mod: 'full--dark',
+    over: '<h2>이동 가능한 몰입형 공간</h2>',
+    tag: '&amp;BOX',
+  })}
+
+      <section class="sheet">
+        <div class="shell">
+          <div class="aside">
+            <p>
+              3~4면 LED와 첨단 기술로 완성한 맞춤형 이동식 몰입 공간입니다.
+              빠른 설치부터 ESG, 안전까지 갖춰 최적의 전시를 구현합니다.
+            </p>
+          </div>
+${run([
     ['공간구조', '4면 LED + R150'],
     ['콘텐츠', '맞춤형 콘텐츠 제작'],
     ['센서, 오디오', 'LiDAR, 다채널 음향'],
     ['포터블', '모듈화로 빠른 설치'],
     ['ESG', '폐기물 없는 ZERO'],
     ['안전', 'HVAC, 비상문'],
-  ], 'specs')}
-            </div>
-            <figure class="split-visual">
-              <span class="print print--dark">
-                <img src="${root}images/site/andbox-1.jpg" alt="4면 LED를 두른 이동식 몰입 공간 &amp;BOX의 3D 이미지" loading="lazy" width="1600" height="1000" />
-              </span>
-              <figcaption>&amp;BOX, 이동식 몰입 공간</figcaption>
-            </figure>
-          </article>
+  ], 'run--six')}
         </div>
       </section>
 
-      <section id="projects" class="band">
-        <div class="container">
-          <h2 class="rise sub">준비 중인 프로젝트</h2>
-          <dl class="ruled projects rise">
-            <div>
-              <dt>ESG 이벤트 서비스<span class="muted">GREEN CHAIN</span></dt>
-              <dd>행사 전 과정에 친환경 기준을 적용하는 ESG 이벤트 솔루션입니다.</dd>
-            </div>
-            <div>
-              <dt>온 국민이 만드는 9.99초의 기적<span class="muted">PROJECT 9.99</span></dt>
-              <dd>
-                대한민국 100m 육상 기록 9.99초를 염원하는 대규모 이벤트 프로젝트입니다.
-                <ul>
-                  <li>도심 한복판에서 펼쳐지는 1:1 100m 육상 라이벌전</li>
-                  <li>연간 화제성을 잇는 온오프 통합 콘텐츠</li>
-                  <li>집객 효과를 높이는 아티스트 공연</li>
-                  <li>엘리트 선수부터 일반인까지 폭넓은 참여</li>
-                </ul>
-              </dd>
-            </div>
-          </dl>
+      <section class="sheet sheet--tint">
+        <div class="shell">
+          <h2 class="line">준비 중인 프로젝트</h2>
+          <div class="duo">
+            <article>
+              <h3>ESG 이벤트 서비스</h3>
+              <p class="duo-en">GREEN CHAIN</p>
+              <p>행사 전 과정에 친환경 기준을 적용하는 ESG 이벤트 솔루션입니다.</p>
+            </article>
+            <article>
+              <h3>온 국민이 만드는 9.99초의 기적</h3>
+              <p class="duo-en">PROJECT 9.99</p>
+              <p>대한민국 100m 육상 기록 9.99초를 염원하는 대규모 이벤트 프로젝트입니다.</p>
+              <ul>
+                <li>도심 한복판에서 펼쳐지는 1:1 100m 육상 라이벌전</li>
+                <li>연간 화제성을 잇는 온오프 통합 콘텐츠</li>
+                <li>집객 효과를 높이는 아티스트 공연</li>
+                <li>엘리트 선수부터 일반인까지 폭넓은 참여</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>`,
 });
@@ -426,55 +409,49 @@ const contact = (root) => page({
   root, current: 'contact/',
   title: '문의 · 주식회사 큐비크스',
   desc: '프로젝트 문의와 제안은 info@kyvikos.com 으로 보내 주세요. 서울시 종로구 자하문로7길 43, 4층.',
-  main: `      <section id="reach">
-        <div class="container">
-${head('프로젝트를 상담해 보세요')}
-${ruled([
-    ['이메일', '<a href="mailto:info@kyvikos.com">info@kyvikos.com</a><span class="muted">프로젝트 문의 및 제안</span>'],
-    ['웹사이트', '<a href="https://www.kyvikos.com" target="_blank" rel="noopener">www.kyvikos.com</a><span class="muted">Kyvikos Co., Ltd.</span>'],
-    ['주소', '서울시 종로구 자하문로7길 43, 4층<span class="muted">누하동</span>'],
-  ], 'reach')}
+  main: `${full({
+    root, img: 'basquiat/real-corridor', alt: '영상이 흐르는 전시 복도', first: true, mod: 'full--open',
+    over: '<h1>프로젝트를 상담해 보세요</h1>',
+    tag: '장미셸 바스키아 SEOUL 전시, 동대문디자인플라자',
+  })}
+
+      <section class="sheet sheet--mail">
+        <div class="shell">
+          <a class="mail-big" href="mailto:info@kyvikos.com">info@kyvikos.com</a>
+${run([
+    ['주소', '서울시 종로구 자하문로7길 43, 4층'],
+    ['웹사이트', 'www.kyvikos.com'],
+    ['설립', '2023년'],
+  ], 'run--wide')}
         </div>
       </section>
 
-      <section id="last" class="band">
-        <div class="container">
-${head('먼저 둘러보셔도 좋습니다')}
-          <div class="hang rise">
-${VENUES.slice(0, 2).map((v, i) => work(root, v, false, i === 0)).join('\n')}
-          </div>
-        </div>
-      </section>`,
+${index(root)}`,
 });
 
 const venuePage = (root, v, i, project) => {
   const next = VENUES[(i + 1) % VENUES.length];
+  const meta = project.meta.map(([k, val]) => [k, val.replace(/ · /g, ', ')]);
   return page({
     root, current: 'works/', entry: 'tour',
     bodyAttrs: ` data-mode="wire" data-venue="${v.id}"`,
     title: `${v.name} · 주식회사 큐비크스`,
-    desc: `${v.client} · ${v.place}. ${project.tech.replace(/<[^>]+>/g, '')}`,
-    main: `${poster({
-      root, img: `${v.id}/${v.hero}`, alt: v.heroAlt,
-      h1: v.name,
-      lead: project.tech.replace(/<[^>]+>/g, ''),
-      label: [v.client, v.place],
+    desc: `${v.client}, ${v.place}. ${project.tech.replace(/<[^>]+>/g, '')}`,
+    main: `${full({
+      root, img: v.hero[0], alt: v.hero[1], first: true, mod: 'full--open',
+      over: `<h1>${v.name}</h1>`,
+      tag: `${v.client}, ${v.place}`,
     })}
 
-      <section id="brief">
-        <div class="container">
-${ruled(project.meta.map(([k, val]) => [k, val.replace(/ · /g, ', ')]), 'brief')}
+      <section class="sheet sheet--brief">
+        <div class="shell">
+${run(meta.slice(0, 2), 'run--wide')}
+${run(meta.slice(2), 'run--wide run--long')}
         </div>
       </section>
 
       <section id="experience">
-        <div class="container exp-head">
-          <h2 class="rise">이 공간을 3D로 둘러보세요</h2>
-          <p class="lead rise">
-            ${v.place}을 실측해 그대로 3D로 옮겼습니다.
-            <b>와이어프레임</b>과 <b>실제 구현</b>을 전환하고, 핀을 눌러 시점을 옮겨 보세요.
-          </p>
-        </div>
+        <p class="stage-line shell">${v.place}을 실측해 그대로 3D로 옮겼습니다.</p>
         <div class="stage">
           <canvas id="scene" aria-label="${v.name} 3D 투어"></canvas>
           <div id="hotspots"></div>
@@ -492,7 +469,7 @@ ${ruled(project.meta.map(([k, val]) => [k, val.replace(/ · /g, ', ')]), 'brief'
               <span class="eyebrow" id="project-eyebrow"></span>
               <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" /></svg>
             </button>
-            <h3 id="project-title"></h3>
+            <h2 id="project-title"></h2>
             <div class="project-detail">
               <dl id="project-meta"></dl>
               <p class="tech" id="project-tech"></p>
@@ -505,14 +482,14 @@ ${ruled(project.meta.map(([k, val]) => [k, val.replace(/ · /g, ', ')]), 'brief'
 
           <aside class="card panel" id="card" hidden>
             <div class="card-media">
-              <img src="${root}images/${v.id}/${v.sim}.jpg" alt="" width="1600" height="1000" />
+              <img src="${root}images/${v.sim[0]}.jpg" alt="" width="1600" height="1000" />
               <div class="card-tabs">
                 <button data-source="sim" type="button">3D 시뮬레이션</button>
                 <button data-source="real" type="button">실제 현장</button>
               </div>
             </div>
             <div class="card-body">
-              <h4 class="card-title"></h4>
+              <h3 class="card-title"></h3>
               <p class="card-desc"></p>
             </div>
             <button class="card-close" type="button" aria-label="닫기">×</button>
@@ -543,43 +520,37 @@ ${ruled(project.meta.map(([k, val]) => [k, val.replace(/ · /g, ', ')]), 'brief'
         <div class="lightbox" id="lightbox" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1" /></div>
       </section>
 
-      <section id="pair" class="band">
-        <div class="container">
-${head('시뮬레이션과 현장')}
-          <div class="pair rise">
-            <figure>
-              <span class="print"><img src="${root}images/${v.id}/${v.sim}.jpg" alt="${v.pairAlt[0]}" loading="lazy" width="1600" height="1000" /></span>
-              <figcaption>3D 시뮬레이션</figcaption>
-            </figure>
-            <figure>
-              <span class="print"><img src="${root}images/${v.id}/${v.real}.jpg" alt="${v.pairAlt[1]}" loading="lazy" width="1600" height="1000" /></span>
-              <figcaption>실제 현장</figcaption>
-            </figure>
-          </div>
-        </div>
+      <section class="twin">
+        <figure>
+          <img src="${root}images/${v.sim[0]}.jpg" alt="${v.sim[1]}" loading="lazy" width="1600" height="1000" />
+          <figcaption>3D 시뮬레이션</figcaption>
+        </figure>
+        <figure>
+          <img src="${root}images/${v.real[0]}.jpg" alt="${v.real[1]}" loading="lazy" width="1600" height="1000" />
+          <figcaption>실제 현장</figcaption>
+        </figure>
       </section>
 
-      <section id="gallery">
-        <div class="container">
-${head('현장')}
-          <div class="strip rise">
-${v.gallery.map(([f, alt]) => `            <figure>
-              <span class="print"><img src="${root}images/${v.id}/${f}.jpg" alt="${alt}" loading="lazy" width="1600" height="900" /></span>
+${full({ root, img: v.big[0], alt: v.big[1], tall: false, tag: v.big[1] })}
+
+      <section class="sheet">
+        <div class="shell">
+          <div class="pair-small">
+${v.small.map(([f, alt]) => `            <figure>
+              <img src="${root}images/${f}.jpg" alt="${alt}" loading="lazy" width="1600" height="1066" />
               <figcaption>${alt}</figcaption>
             </figure>`).join('\n')}
           </div>
         </div>
       </section>
 
-      <section id="next" class="band">
-        <div class="container">
-          <a class="next-work rise" href="${root}works/${next.id}/">
-            <span class="next-label">다음 프로젝트</span>
-            <span class="next-name">${next.name}</span>
-            <span class="next-fact muted">${next.client}, ${next.place}</span>
-          </a>
-        </div>
-      </section>`,
+      <a class="full full--tall full--link full--next" href="${root}works/${next.id}/">
+        <img src="${root}images/${next.hero[0]}.jpg" alt="${next.hero[1]}" loading="lazy" width="1800" height="1200" />
+        <span class="full-over shell">
+          <span class="over-kicker">다음 프로젝트</span>
+          <span class="over-name">${next.name}</span>
+        </span>
+      </a>`,
   });
 };
 
@@ -594,9 +565,9 @@ const out = async (path, html) => {
 
 console.log('페이지 생성');
 await out('index.html', home('./'));
-await out('about/index.html', about('../'));
 await out('works/index.html', works('../'));
 await out('services/index.html', services('../'));
+await out('about/index.html', about('../'));
 await out('contact/index.html', contact('../'));
 
 for (const [i, v] of VENUES.entries()) {

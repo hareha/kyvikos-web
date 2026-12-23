@@ -11,6 +11,8 @@ const CLIENTS = [
 export function initChrome() {
   document.body.classList.add('js', 'anim');
   renderClients();
+  initRail();
+  initPeek();
 
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-scroll-top]')) {
@@ -18,11 +20,6 @@ export function initChrome() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
-
-  // 첫 화면을 벗어나면 머리띠를 접는다
-  const onScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 80);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   const riseObserver = new IntersectionObserver(
     (entries) => {
@@ -35,6 +32,55 @@ export function initChrome() {
     { threshold: 0.12 },
   );
   document.querySelectorAll('.rise').forEach((el) => riseObserver.observe(el));
+}
+
+/** 레일이 사진 위에 있으면 흰 글씨, 종이 위로 올라오면 종이 바탕 */
+function initRail() {
+  const rail = document.querySelector('.topbar');
+  if (!rail) return;
+  const photos = document.querySelectorAll('.full, .stage');
+  if (!photos.length) {
+    document.body.classList.add('onpaper');
+    return;
+  }
+
+  const probe = () => {
+    const y = rail.getBoundingClientRect().bottom - 8;
+    let onPhoto = false;
+    for (const el of photos) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= y && r.bottom >= y) { onPhoto = true; break; }
+    }
+    document.body.classList.toggle('onpaper', !onPhoto);
+  };
+
+  let queued = false;
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; probe(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  probe();
+}
+
+/** 목록의 줄에 손을 얹으면 그 줄의 사진이 뜬다 */
+function initPeek() {
+  for (const index of document.querySelectorAll('.index')) {
+    const shots = index.querySelectorAll('.index-peek img');
+    const rows = index.querySelectorAll('.index-rows a');
+    if (!shots.length || !rows.length) continue;
+
+    const show = (i) => {
+      shots.forEach((img, n) => img.classList.toggle('on', n === i));
+    };
+    rows.forEach((row) => {
+      const i = Number(row.dataset.peek);
+      row.addEventListener('pointerenter', () => show(i));
+      row.addEventListener('focus', () => show(i));
+    });
+  }
 }
 
 function renderClients() {
