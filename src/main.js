@@ -1,4 +1,3 @@
-import './style.css';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -11,7 +10,7 @@ import { reveal, disposeTree, std, viewInverse } from './scene/kit.js';
 import { createSky, createStars, createEnvTexture, createGrainPass } from './scene/environment.js';
 import { loadHdri, whenAssetsLoaded } from './scene/assets.js';
 import { venues } from './venues/registry.js';
-import { initSite, isSectionHash } from './site.js';
+import { initChrome } from './site.js';
 
 RectAreaLightUniformsLib.init();
 
@@ -28,7 +27,8 @@ const state = { mode: 'wire', view: null, flying: false, cardSource: null, loadi
 let venue = null;
 
 const builtLevel = () => venue.env.height + 4;
-const imageUrl = (name) => `${import.meta.env.BASE_URL}images/${venue.id}/${name}.jpg`;
+const PAGE_ROOT = document.body.dataset.root ?? './';
+const imageUrl = (name) => `${PAGE_ROOT}images/${venue.id}/${name}.jpg`;
 
 // ── 렌더러 / 씬 ───────────────────────────────────────────────
 const canvas = $('#scene');
@@ -385,7 +385,8 @@ function renderProject() {
   $('#project-meta').innerHTML = project.meta.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   $('#project-tech').innerHTML = project.tech;
   $('#venues').innerHTML = venues
-    .map((v) => `<button data-venue="${v.id}" class="${v.id === venue.id ? 'active' : ''}">${v.label}</button>`)
+    .filter((v) => v.id !== venue.id)
+    .map((v) => `<a href="${PAGE_ROOT}works/${v.id}/">${v.label}</a>`)
     .join('');
 }
 
@@ -469,13 +470,9 @@ function initUi() {
     panel.classList.toggle('collapsed', !open);
     toggle.setAttribute('aria-expanded', String(open));
   };
-  setOpen(window.innerWidth > 1100);
+  setOpen(false);
   toggle.addEventListener('click', () => setOpen(panel.classList.contains('collapsed')));
 
-  $('#venues').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-venue]');
-    if (btn) loadVenue(btn.dataset.venue);
-  });
   $('#views').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-view]');
     if (btn && venue && !state.loading) goTo(btn.dataset.view);
@@ -512,10 +509,6 @@ function initUi() {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') $('#lightbox').hidden = true;
-  });
-  window.addEventListener('hashchange', () => {
-    const hash = location.hash.slice(1);
-    if (!isSectionHash(hash)) loadVenue(hash);
   });
   const resize = () => {
     const { w, h } = stageSize();
@@ -602,9 +595,11 @@ setRendering(true);
 
 // ── 시작 ─────────────────────────────────────────────────────
 initUi();
-initSite({ loadVenue, setRendering });
+initChrome();
+// 3D가 화면 밖이면 렌더링을 멈춰 배터리·발열을 아낀다
+new IntersectionObserver(([e]) => setRendering(e.isIntersecting), { threshold: 0 }).observe($('#experience'));
 Promise.race([document.fonts.ready, wait(1500)]).then(async () => {
-  await loadVenue(location.hash.slice(1));
+  await loadVenue(document.body.dataset.venue);
   setTimeout(() => hint.classList.add('show'), 3400);
   setTimeout(() => hint.classList.remove('show'), 11000);
 });

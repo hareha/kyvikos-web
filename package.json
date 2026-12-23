@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-pages.mjs && vite build",
     "preview": "vite preview",
-    "assets": "node scripts/fetch-assets.mjs"
+    "assets": "node scripts/fetch-assets.mjs",
+    "pages": "node scripts/build-pages.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.0",

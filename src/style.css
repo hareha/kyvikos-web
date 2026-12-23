@@ -203,7 +203,9 @@ button {
   gap: 6px;
   margin-top: 8px;
 }
+#venues a,
 #venues button {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -216,6 +218,7 @@ button {
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
 }
+#venues a:hover,
 #venues button:hover {
   color: var(--fg);
 }
