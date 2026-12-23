@@ -19,7 +19,7 @@ const scrollToSection = (id, behavior = 'smooth') => {
 /** 페이지 스크롤 동작 (3D는 '3D 투어' 섹션 안에 들어 있다) */
 export function initSite({ loadVenue, setRendering }) {
   renderClients();
-  document.body.classList.add('anim');
+  document.body.classList.add('js', 'anim');
 
   document.addEventListener('click', (e) => {
     const anchor = e.target.closest('[data-scroll]');

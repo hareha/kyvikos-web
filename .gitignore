@@ -7,3 +7,6 @@ assets-src
 *.pptx
 ~$*
 __pycache__/
+
+# Hallmark 점검 캡처는 저장소에 올리지 않는다
+.hallmark/
