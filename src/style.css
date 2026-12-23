@@ -142,7 +142,7 @@ button {
   width: 372px;
   max-height: calc(100% - 220px);
   overflow-y: auto;
-  padding: 20px 22px 18px;
+  padding: 20px 24px;
 }
 .project-toggle {
   display: flex;
@@ -160,14 +160,16 @@ button {
 .project.collapsed .project-toggle svg {
   transform: rotate(-90deg);
 }
-.project h3 {
-  margin: 10px 0 16px;
-  font-size: 25px;
+/* 태그가 아니라 id 로 잡는다. 제목 단계가 바뀌어도 크기와 간격이 풀리지 않게 */
+#project-title {
+  max-width: none;
+  margin: 12px 0 20px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.3;
   letter-spacing: -0.01em;
 }
-.project.collapsed h3 {
+.project.collapsed #project-title {
   margin-bottom: 0;
 }
 .project.collapsed .project-detail {
@@ -564,12 +566,13 @@ body.js .hint.show {
     right: 12px;
     width: auto;
     max-height: 55vh;
-    padding: 14px 16px;
+    padding: 16px;
   }
-  .project h1 {
-    font-size: 19px;
+  #project-title {
+    margin: 8px 0 16px;
+    font-size: 20px;
   }
-  .project h1 br {
+  #project-title br {
     display: none;
   }
   .card {

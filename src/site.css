@@ -209,7 +209,9 @@ body.onpaper .logo img {
 .index-wrap {
   padding-block: var(--space-3xl);
 }
+/* .line 의 max-width: none 이 .shell 폭을 풀어 제목만 왼쪽으로 튀어나가던 것 */
 .index-wrap > .line {
+  max-width: var(--shell);
   margin-bottom: var(--space-lg);
 }
 .index {
@@ -252,7 +254,7 @@ body.onpaper .logo img {
 }
 .index-rows a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 4rem;
+  grid-template-columns: minmax(0, 1fr);
   align-items: baseline;
   gap: var(--space-xs) var(--space-lg);
   padding-block: var(--space-xl);
@@ -279,14 +281,6 @@ body.onpaper .logo img {
 .row-meta i {
   display: inline;
   margin-left: var(--space-sm);
-}
-.row-year {
-  grid-column: 2;
-  grid-row: 1;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ── 짜임 3 · 사실은 가로로 ───────────────────────── */
@@ -548,6 +542,17 @@ body.onpaper .logo img {
 }
 .stage .project {
   max-height: calc(100% - 180px);
+}
+/* 도크와 가로로 겹치는 폭에서는 도크 위에서 끝낸다 */
+@media (max-width: 1320px) {
+  .stage .project {
+    max-height: calc(100% - 88px - 152px);
+  }
+}
+@media (max-width: 760px) {
+  .stage .project {
+    max-height: calc(100% - 64px - 220px);
+  }
 }
 
 /* 시뮬레이션과 현장, 맞물려 */

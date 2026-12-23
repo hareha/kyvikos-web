@@ -384,9 +384,10 @@ function renderProject() {
   $('#project-title').innerHTML = project.title;
   // 가운뎃점으로 이어 붙인 나열은 쉼표로 읽는다 (페이지 본문과 같은 표기)
   $('#project-meta').innerHTML = project.meta
-    .map(([k, v]) => `<dt>${k}</dt><dd>${v.replace(/ · /g, ', ')}</dd>`)
+    .map(([k, v]) => `<dt>${k}</dt><dd>${v.replace(/ · /g, ', ').replace(/·/g, '\u2060·')}</dd>`)
     .join('');
-  $('#project-tech').innerHTML = project.tech;
+  /* 가운뎃점이 줄 맨 앞으로 넘어가지 않게 앞말에 붙인다 */
+  $('#project-tech').innerHTML = project.tech.replace(/·/g, '\u2060·');
   $('#venues').innerHTML = venues
     .filter((v) => v.id !== venue.id)
     .map((v) => `<a href="${PAGE_ROOT}works/${v.id}/">${v.label}</a>`)

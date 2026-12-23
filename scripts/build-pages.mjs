@@ -27,7 +27,6 @@ const VENUES = [
     name: 'APEC CEO Summit 특별만찬',
     client: '대한상공회의소',
     place: '경주 황룡원',
-    year: '2025',
     hero: ['apec/real-drone', '행사 당일 상공에서 내려다본 황룡원 만찬장'],
     peek: 'apec/real-drone',
     sim: ['apec/sim-front', '만찬장 무대와 객석을 3D로 옮긴 preVue 시뮬레이션'],
@@ -43,7 +42,6 @@ const VENUES = [
     name: '현대자동차 1억대 생산기념 전시',
     client: '현대자동차',
     place: '현대 모터스튜디오 도산',
-    year: '2025',
     hero: ['hyundai/real-conveyor', '천장에 매달린 컨베이어 미니카'],
     peek: 'hyundai/sim-atrium',
     sim: ['hyundai/sim-atrium', '전시장 아트리움을 3D로 옮긴 preVue 시뮬레이션'],
@@ -59,7 +57,6 @@ const VENUES = [
     name: '장미셸 바스키아 SEOUL 전시',
     client: '숨프로젝트',
     place: '동대문디자인플라자',
-    year: '2025',
     hero: ['basquiat/real-gallery', '작품이 걸린 전시실'],
     peek: 'basquiat/real-gallery',
     sim: ['basquiat/sim-entrance', '전시 입구를 3D로 옮긴 preVue 시뮬레이션'],
@@ -75,7 +72,6 @@ const VENUES = [
     name: 'LOCAL POWER 2025 홍콩 패션 in 서울',
     client: '홍콩 특별행정구 정부',
     place: '성수동 세원정밀 창고',
-    year: '2025',
     hero: ['localpower/real-runway', '패션쇼가 진행 중인 런웨이'],
     peek: 'localpower/real-runway',
     sim: ['localpower/sim-runway', '런웨이를 3D로 옮긴 preVue 시뮬레이션'],
@@ -260,7 +256,6 @@ ${VENUES.map((v, i) => `            <li>
               <a href="${root}works/${v.id}/" data-peek="${i}">
                 <span class="row-name">${v.name}</span>
                 <span class="row-meta">${v.client}<i>${v.place}</i></span>
-                <span class="row-year">${v.year}</span>
               </a>
             </li>`).join('\n')}
           </ol>
@@ -281,7 +276,7 @@ const home = (root) => page({
     tag: '2025 APEC CEO Summit 특별만찬, 경주 황룡원',
   })}
 
-${stage(root, 'APEC CEO Summit 특별만찬', '행사장을 실측해 3D로 옮긴 뒤, 무대와 동선을 여기서 확정합니다.', 'apec/sim-front')}
+${stage(root, 'APEC CEO Summit 특별만찬', '실제로 만든 공간을 3D로 둘러보세요', 'apec/sim-front')}
 
 ${index(root)}
 
@@ -327,7 +322,6 @@ const works = (root) => page({
           <span class="over-name">${v.name}</span>
           <span class="over-meta">${v.client}<i>${v.place}</i></span>
         </span>
-        <span class="full-tag">${v.year}</span>
       </a>`).join('\n\n')}
 
       <section class="sheet">
@@ -459,7 +453,7 @@ ${run([
 
       <section class="sheet sheet--tint">
         <div class="shell">
-          <h2 class="line">준비 중인 프로젝트</h2>
+          <h2 class="line">부가 서비스</h2>
           <div class="duo">
             <article>
               <h3>ESG 이벤트 서비스</h3>
@@ -527,7 +521,7 @@ ${run(meta.slice(2), 'run--wide run--long')}
         </div>
       </section>
 
-${stage(root, v.name, `${v.place}을 실측해 그대로 3D로 옮겼습니다.`, v.sim[0])}
+${stage(root, v.name, '실제로 만든 공간을 3D로 둘러보세요', v.sim[0])}
 
       <section class="twin">
         <figure>
