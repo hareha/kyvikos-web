@@ -685,6 +685,339 @@ a[aria-disabled="true"] {
   cursor: not-allowed;
 }
 
+/* ── 서비스와 회사소개 ───────────────────────── */
+.shot,
+.fields a,
+.ways article,
+.steps article {
+  margin: 0;
+  min-width: 0;
+}
+.shot > a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.shot img,
+.fields img,
+.ways img,
+.steps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.shot figcaption,
+.fields a {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.shot figcaption {
+  margin-top: var(--space-sm);
+}
+.shot b,
+.fields b {
+  display: block;
+  font-size: var(--text-md);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+.shot a:hover b,
+.fields a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.shot--screen img {
+  object-position: 50% 0;
+  outline: var(--rule-hair) solid var(--color-rule);
+  outline-offset: -1px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.fields a {
+  text-decoration: none;
+}
+.fields b {
+  margin-top: var(--space-md);
+}
+
+.jump {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  padding-block: var(--space-xl);
+}
+.jump a {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-decoration: none;
+  word-break: keep-all;
+}
+.jump b {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+}
+.jump a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* base.css 가 이미 96px 을 비우므로 레일 높이만 남긴다 */
+.svc {
+  scroll-margin-top: calc(var(--rail) - 96px);
+}
+.jump + .svc {
+  padding-top: var(--space-2xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.svc-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+  margin-bottom: var(--space-2xl);
+}
+.svc-head h2 {
+  max-width: 14ch;
+  font-size: var(--text-section);
+  line-height: 1.24;
+}
+.svc-head p {
+  max-width: 44ch;
+  font-size: var(--text-md);
+  line-height: 1.75;
+  color: var(--color-ink-2);
+}
+
+/* 큰 사진 둘, 작은 사진 셋, 다시 셋 */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+}
+.mosaic .shot {
+  grid-column: span 4;
+}
+.mosaic .shot:nth-child(1) {
+  grid-column: span 7;
+}
+.mosaic .shot:nth-child(2) {
+  grid-column: span 5;
+}
+.mosaic .shot:nth-child(-n + 2) img {
+  height: clamp(300px, 34vw, 480px);
+  aspect-ratio: auto;
+}
+
+.svc--dark {
+  background: var(--photo-bed);
+  color: var(--color-ink-on-photo);
+}
+.svc--dark .svc-head p,
+.svc--dark .steps p {
+  color: var(--color-muted-on-photo);
+}
+.svc--dark .btn {
+  color: inherit;
+}
+.svc--dark :focus-visible {
+  outline-color: currentColor;
+}
+.steps,
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+}
+.steps h3,
+.ways h3,
+.app h3,
+.shorts h3 {
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+.steps h3,
+.ways h3 {
+  margin-top: var(--space-lg);
+}
+.steps p,
+.ways p,
+.app p,
+.shorts p {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+.ways p,
+.app p,
+.shorts p {
+  color: var(--color-ink-2);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-2xl);
+  align-items: center;
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-2xl);
+  background: var(--color-paper-3);
+}
+.app-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.app-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+}
+
+/* 첫 장만 두 칸 두 줄 */
+.films {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+}
+.films .shot:first-child {
+  display: flex;
+  flex-direction: column;
+  grid-area: span 2 / span 2;
+}
+.films .shot:first-child img {
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.shorts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: end;
+  margin-top: var(--space-2xl);
+}
+.shorts img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl);
+}
+.plans h2 {
+  font-size: var(--text-2xl);
+  line-height: 1.24;
+}
+.plans p {
+  max-width: 48ch;
+  margin-top: var(--space-md);
+  line-height: 1.75;
+  color: var(--color-ink-2);
+}
+.intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl);
+}
+.intro .say {
+  max-width: 16ch;
+}
+.intro div p {
+  max-width: 46ch;
+  font-size: var(--text-md);
+  line-height: 1.75;
+  color: var(--color-ink-2);
+}
+.intro div p + p {
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 60rem) {
+  .fields,
+  .jump,
+  .tiles,
+  .films {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svc-head,
+  .intro,
+  .plans,
+  .app,
+  .steps,
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc-head h2,
+  .intro .say {
+    max-width: none;
+  }
+  .mosaic .shot,
+  .mosaic .shot:nth-child(2) {
+    grid-column: span 6;
+  }
+  .mosaic .shot:nth-child(1),
+  .mosaic .shot:last-child {
+    grid-column: 1 / -1;
+  }
+  .mosaic .shot:nth-child(-n + 2) img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  .films .shot:first-child {
+    display: block;
+    grid-area: auto / 1 / auto / -1;
+  }
+  .films .shot:first-child img {
+    aspect-ratio: 3 / 2;
+  }
+  .films .shot:last-child {
+    grid-column: 1 / -1;
+  }
+  .app {
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+  }
+  .app-shots {
+    gap: var(--space-sm);
+  }
+  /* 숏폼은 옆으로 넘겨 본다 */
+  .shorts {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 42%;
+    grid-template-rows: auto auto;
+    overflow-x: auto;
+    gap: var(--space-lg) var(--space-sm);
+  }
+  .shorts > div {
+    position: sticky;
+    left: 0;
+    grid-row: 1;
+    grid-column: 1 / span 2;
+  }
+  .shorts img {
+    grid-row: 2;
+  }
+}
+
 /* ── 푸터 ───────────────────────── */
 .site-footer {
   padding-block: var(--space-3xl) var(--space-2xl);

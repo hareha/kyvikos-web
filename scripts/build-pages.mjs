@@ -72,7 +72,7 @@ const VENUES = [
     name: 'LOCAL POWER 2025 홍콩 패션 in 서울',
     client: '홍콩 특별행정구 정부',
     place: '성수동 세원정밀 창고',
-    hero: ['localpower/real-runway', '패션쇼가 진행 중인 런웨이'],
+    hero: ['localpower/real-runway', '붉은 조명을 켠 런웨이와 객석'],
     peek: 'localpower/real-runway',
     sim: ['localpower/sim-runway', '런웨이를 3D로 옮긴 preVue 시뮬레이션'],
     real: ['localpower/real-entrance', '전시장 입구'],
@@ -88,6 +88,50 @@ const PILLARS = [
   ['전시, 이벤트, 행사', '기획부터 운영까지, 고객사 맞춤형 통합 솔루션'],
   ['IT 개발', '지속적 R&amp;D로 완성하는 IT 비즈니스 파트너'],
   ['콘텐츠 제작', '모션, 3D 기술 기반의 멀티 플랫폼 콘텐츠 제작'],
+];
+
+/* 사업 부문을 사진으로 보여 주는 칸. 서비스 페이지의 해당 자리로 이어진다 */
+const FIELDS = [
+  ['event', '전시, 이벤트, 행사', '기획, 연출, 시공부터 현장 운영까지', 'apec/real-drone', '상공에서 내려다본 APEC CEO Summit 특별만찬'],
+  ['prevue', 'preVue', '행사장을 3D로 미리 짓는 사전 시뮬레이션', 'hyundai/sim-atrium', '현대자동차 전시장 아트리움을 3D로 옮긴 시뮬레이션'],
+  ['it', 'IT 개발', '앱, 웹사이트, 쇼핑몰, AR', 'services/web-dongkuk', '동국산업 홈페이지 첫 화면'],
+  ['media', '콘텐츠 제작', '콘서트 배경영상, 홍보 영상, 숏폼', 'services/treasure', 'YG TREASURE 콘서트 무대와 배경영상'],
+];
+
+/* 서비스 페이지 자료. 행사명과 내용은 소개서와 data.js 에 있는 것만 쓴다 */
+const EVENTS = [
+  ['국제행사', 'APEC CEO Summit 특별만찬', 'apec/real-drone', '상공에서 내려다본 황룡원 만찬장', 'apec'],
+  ['기업 전시', '현대자동차 1억대 생산기념 전시', 'hyundai/real-pony', '1억 대째 생산을 알리는 아치와 포니', 'hyundai'],
+  ['미술 전시', '장미셸 바스키아 SEOUL 전시', 'basquiat/real-gallery', '작품이 걸린 바스키아 전시실', 'basquiat'],
+  ['패션쇼', 'LOCAL POWER 2025 홍콩 패션 in 서울', 'localpower/real-curtain', '커튼으로 두른 의상 전시 무대', 'localpower'],
+  ['기념식', '광복 80주년 임시정부수립 보훈단체 합동기념식', 'services/gov-ceremony', '의장대와 단상이 보이는 합동기념식 현장'],
+  ['브랜드 행사', '비노파라다이스 하정우 와인 출시 행사', 'services/wine-launch', '와인 출시 행사에서 이야기를 듣는 관객'],
+  ['축제 부스', 'HS효성 연세대학교 아카라카', 'services/hyosung-booth', '연세대학교에 세운 HS효성 축제 부스'],
+  ['XR 행사', '성동구청 XR EVENT', 'services/xr-event', '초록 배경 앞 출연진과 합성 화면이 뜬 모니터'],
+];
+
+const STEPS = [
+  ['공간을 3D로 옮깁니다', '행사장을 실측해 건물과 무대, 테이블까지 3D로 배치합니다.', 'apec/sim-aerial', '황룡원 만찬장 전체를 옮긴 3D 시뮬레이션'],
+  ['앉은 자리에서 확인합니다', '테이블에 앉았을 때 무대와 LED 화면이 어떻게 보이는지 봅니다.', 'apec/sim-table', '객석 테이블 높이에서 본 3D 무대'],
+  ['현장에서 그대로 운영합니다', '확정한 배치대로 설치하고 조명, 음향, 영상을 직접 운영합니다.', 'apec/real-foh', '무대를 보며 장비를 다루는 콘솔 부스'],
+];
+
+const WEBS = [
+  ['동국산업', '홈페이지 리뉴얼', 'web-dongkuk'],
+  ['유니콘한국어', '한국어 교육 플랫폼', 'web-unicorn'],
+  ['효성', '임직원몰', 'web-hyosung'],
+  ['세방여행', '아웃바운드 몰', 'web-sebang'],
+  ['KPOP LIVE', '댄스 아카데미', 'web-kpoplive'],
+  ['움직이는 표지', 'AR을 활용한 잡지 표지', 'ar-cover'],
+];
+
+const FILMS = [
+  ['YG WINNER', '예뻤더라 콘서트 배경영상', 'winner'],
+  ['YG TREASURE', 'VOLKNO 콘서트 배경영상', 'treasure'],
+  ['YG IKON', '이별길 콘서트 배경영상', 'ikon'],
+  ['TV조선', '대학가요제 VJ', 'song-festival'],
+  ['동국산업', '3D 홍보 영상', 'dongkuk-film'],
+  ['UNIX', '헤어드라이어 프로모션 영상', 'unix'],
 ];
 
 const LEDGER = [
@@ -262,6 +306,33 @@ ${VENUES.map((v, i) => `            <li>
         </div>
       </section>`;
 
+/** 사진 한 장과 이름 두 줄. href 가 있으면 전체가 링크 */
+const shot = (root, [kind, name, img, alt, href], mod = '') => {
+  const inner = `<img src="${root}images/${img}.jpg" alt="${alt}" loading="lazy" width="1600" height="1067" />
+              <figcaption><b>${kind}</b><span>${name}</span></figcaption>`;
+  return `            <figure class="shot${mod}">
+              ${href ? `<a href="${root}works/${href}/">${inner}</a>` : inner}
+            </figure>`;
+};
+
+/** 사업 부문 네 칸 */
+const fields = (root) => `          <div class="fields">
+${FIELDS.map(([id, t, d, img, alt]) => `            <a href="${root}services/#${id}">
+              <img src="${root}images/${img}.jpg" alt="${alt}" loading="lazy" width="1600" height="1067" />
+              <b>${t}</b>
+              <span>${d}</span>
+            </a>`).join('\n')}
+          </div>`;
+
+/** 맺음. 문의로 잇는 사진 */
+const closing = (root) => `      <a class="full full--link full--low" href="${root}contact/">
+        <img src="${root}images/hyundai/real-facade.jpg" alt="밤의 현대 모터스튜디오 도산 외관" loading="lazy" width="1800" height="1200" />
+        <span class="full-over shell">
+          <span class="over-name">프로젝트를 상담해 보세요</span>
+          <span class="over-meta">info@kyvikos.com</span>
+        </span>
+      </a>`;
+
 /* ── 페이지 ───────────────────────── */
 
 const home = (root) => page({
@@ -283,12 +354,7 @@ ${index(root)}
       <section class="sheet sheet--tint">
         <div class="shell">
           <h2 class="line">사업 부문</h2>
-          <div class="trio">
-${PILLARS.map(([t, d]) => `            <div>
-              <h3>${t}</h3>
-              <p>${d}</p>
-            </div>`).join('\n')}
-          </div>
+${fields(root)}
         </div>
       </section>
 
@@ -303,13 +369,7 @@ ${PILLARS.map(([t, d]) => `            <div>
         </figure>
       </section>
 
-      <a class="full full--link full--low" href="${root}contact/">
-        <img src="${root}images/hyundai/real-facade.jpg" alt="밤의 현대 모터스튜디오 도산 외관" loading="lazy" width="1800" height="1200" />
-        <span class="full-over shell">
-          <span class="over-name">프로젝트를 상담해 보세요</span>
-          <span class="over-meta">info@kyvikos.com</span>
-        </span>
-      </a>`,
+${closing(root)}`,
 });
 
 const works = (root) => page({
@@ -351,7 +411,7 @@ ${items.map((i) => `                  <li>${i}</li>`).join('\n')}
 const about = (root) => page({
   root, current: 'about/',
   title: '회사소개 · 주식회사 큐비크스',
-  desc: '2023년 설립. 전시, IT, 콘텐츠를 한 팀에서 기획하고 구현하는 주식회사 큐비크스를 소개합니다.',
+  desc: '서울 서촌의 전시·이벤트·행사 기획사. 기획부터 연출, 시공, 콘텐츠 제작, 현장 운영까지 한 팀이 맡는 주식회사 큐비크스를 소개합니다.',
   main: `${full({
     root, img: 'localpower/real-curtain', alt: '커튼으로 두른 의상 전시 무대', first: true, mod: 'full--open',
     over: '<h1>기술로 설계하고, 경험으로 증명하며, 가치로 완성합니다.</h1>',
@@ -360,120 +420,148 @@ const about = (root) => page({
 
       <section class="sheet">
         <div class="shell">
-${run([
-    ['회사명', '주식회사 큐비크스'],
-    ['설립', '2023년'],
-    ['주소', '서울시 종로구 자하문로7길 43, 4층'],
-    ['주요 서비스', '행사, 이벤트, 전시, IT 솔루션, 미디어, 콘텐츠'],
-  ], 'run--wide')}
+          <div class="intro">
+            <p class="say">큐비크스는 서울 서촌에 있는 전시·이벤트·행사 기획사입니다.</p>
+            <div>
+              <p>국제행사, 기업 전시, 정부·공공기관 기념행사, 패션쇼, 브랜드 론칭까지 성격이 다른 행사를 맡아 왔습니다. 기획부터 연출, 시공, 콘텐츠 제작, 현장 운영까지 한 팀이 끝까지 진행합니다.</p>
+              <p>2023년 설립 이후 대한상공회의소, 홍콩 특별행정구 정부, 현대자동차, 광복회, HS효성 등과 함께했고, 정부·공공기관 기념행사는 정기적으로 수행하고 있습니다.</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="sheet sheet--tint">
         <div class="shell">
-          <h2 class="line">사업 부문</h2>
-          <div class="trio">
-${PILLARS.map(([t, d]) => `            <div>
-              <h3>${t}</h3>
-              <p>${d}</p>
-            </div>`).join('\n')}
+          <h2 class="line">일하는 방식</h2>
+          <div class="ways">
+            <article>
+              <img src="${root}images/hyundai/sim-atrium.jpg" alt="현대자동차 전시장 아트리움을 3D로 옮긴 시뮬레이션" loading="lazy" width="1600" height="1000" />
+              <h3>기획 단계에서 기술을 씁니다</h3>
+              <p>행사장을 실측해 3D로 구현하고 무대, 동선, 조명, 좌석을 클라이언트와 미리 확정합니다. 현장에서 고치는 일이 줄어듭니다.</p>
+            </article>
+            <article>
+              <img src="${root}images/basquiat/real-corridor.jpg" alt="직접 만든 미디어아트가 흐르는 바스키아 전시 복도" loading="lazy" width="1600" height="1000" />
+              <h3>콘텐츠를 안에서 만듭니다</h3>
+              <p>영상과 3D 콘텐츠, 미디어아트, XR 중계, 행사와 연계한 웹·앱을 외주 없이 내부 IT·콘텐츠 팀에서 제작합니다.</p>
+            </article>
+            <article>
+              <img src="${root}images/apec/real-foh.jpg" alt="APEC 특별만찬을 운영하는 콘솔 부스" loading="lazy" width="1600" height="1000" />
+              <h3>담당자가 끝까지 책임집니다</h3>
+              <p>담당자 한 명이 프로젝트를 처음부터 끝까지 맡습니다. 무대, 영상, 조명, 음향은 협력사 네트워크와 함께 움직입니다.</p>
+            </article>
           </div>
         </div>
       </section>
-
-${full({
-    root, img: 'hyundai/real-archive', alt: '브랜드 아카이브 진열대', tall: false,
-    tag: '현대자동차 1억대 생산기념 전시, 현대 모터스튜디오 도산',
-  })}
 
       <section class="sheet">
         <div class="shell">
           <h2 class="line">주요 고객사</h2>
           <div class="clients" id="clients"></div>
         </div>
-      </section>`,
+      </section>
+
+${closing(root)}`,
 });
 
 const services = (root) => page({
   root, current: 'services/',
   title: '서비스 · 주식회사 큐비크스',
-  desc: '디지털 트윈 preVue, 이동식 몰입 공간 &BOX, ESG 이벤트 GREEN CHAIN, PROJECT 9.99.',
-  main: `      <section class="sheet sheet--open">
+  desc: '전시·이벤트·행사 기획과 운영, 3D 사전 시뮬레이션 preVue, IT 개발, 콘텐츠 제작. 큐비크스가 하는 일을 실제 프로젝트로 소개합니다.',
+  main: `${full({
+    root, img: 'apec/real-terrace', alt: '밤의 황룡원 잔디밭에 차려진 APEC CEO Summit 특별만찬', first: true, mod: 'full--open',
+    over: '<h1>기획부터 현장 운영까지 한 팀이 끝까지 맡습니다</h1>',
+    tag: 'APEC CEO Summit 특별만찬, 경주 황룡원',
+  })}
+
+      <nav class="jump shell" aria-label="서비스 바로가기">
+${FIELDS.map(([id, t, d]) => `        <a href="#${id}"><b>${t}</b><span>${d}</span></a>`).join('\n')}
+      </nav>
+
+      <section class="sheet svc" id="event">
         <div class="shell">
-          <h1 class="line">사업 부문</h1>
-          <div class="trio">
-${PILLARS.map(([t, d]) => `            <div>
-              <h2>${t}</h2>
+          <div class="svc-head">
+            <h2>전시, 이벤트, 행사</h2>
+            <p>국제행사부터 기념식, 패션쇼, 축제 부스까지 맡습니다. 콘셉트와 예산을 세우는 일에서 무대, 영상, 조명, 음향 협력사 조율과 현장 총괄, 행사 뒤 정산과 결과 보고까지 이어집니다.</p>
+          </div>
+          <div class="mosaic">
+${EVENTS.map((e) => shot(root, e)).join('\n')}
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet svc svc--dark" id="prevue">
+        <div class="shell">
+          <div class="svc-head">
+            <h2>preVue, 행사장을 3D로 먼저 짓습니다</h2>
+            <p>도면만으로는 알기 어려운 거리감과 시야를 시공 전에 확인합니다. 무대, 동선, 조명, 좌석을 클라이언트와 함께 보며 확정하고, 현장 수정을 최소화합니다.</p>
+          </div>
+          <div class="steps">
+${STEPS.map(([t, d, img, alt]) => `            <article>
+              <img src="${root}images/${img}.jpg" alt="${alt}" loading="lazy" width="1600" height="1000" />
+              <h3>${t}</h3>
               <p>${d}</p>
-            </div>`).join('\n')}
+            </article>`).join('\n')}
           </div>
+          <a class="btn" href="${root}works/apec/#experience">APEC 만찬장을 3D로 둘러보기</a>
         </div>
       </section>
 
-${full({
-    root, img: 'apec/sim-front', alt: 'APEC 특별만찬 무대와 객석을 3D로 옮긴 preVue 시뮬레이션',
-    over: '<h2>디지털 트윈으로 미리 보는 이벤트 공간</h2>',
-    tag: 'preVue, 디지털 트윈',
-  })}
-
-      <section class="sheet">
-        <div class="shell aside">
-          <p>
-            실측 공간과 전시 오브제를 3D로 옮겨, 레이아웃과 조명, 동선을 시뮬레이션 단계에서 확정합니다.
-            현장 수정이 줄고, 클라이언트는 완성된 모습을 미리 확인할 수 있습니다.
-          </p>
-          <a class="btn" href="${root}works/apec/">APEC 만찬장을 3D로 둘러보기</a>
-        </div>
-      </section>
-
-${full({
-    root, img: 'site/andbox-1', alt: '4면 LED를 두른 이동식 몰입 공간 &amp;BOX의 3D 이미지', mod: 'full--dark',
-    over: '<h2>이동 가능한 몰입형 공간</h2>',
-    tag: '&amp;BOX',
-  })}
-
-      <section class="sheet">
+      <section class="sheet svc" id="it">
         <div class="shell">
-          <div class="aside">
-            <p>
-              3~4면 LED와 첨단 기술로 완성한 맞춤형 이동식 몰입 공간입니다.
-              빠른 설치부터 ESG, 안전까지 갖춰 최적의 전시를 구현합니다.
-            </p>
+          <div class="svc-head">
+            <h2>IT 개발</h2>
+            <p>행사와 연계한 웹·앱은 외주 없이 내부에서 만듭니다. 기업 홈페이지와 임직원몰, 교육 플랫폼, AR 콘텐츠도 구축해 왔습니다.</p>
           </div>
-${run([
-    ['공간구조', '4면 LED + R150'],
-    ['콘텐츠', '맞춤형 콘텐츠 제작'],
-    ['센서, 오디오', 'LiDAR, 다채널 음향'],
-    ['포터블', '모듈화로 빠른 설치'],
-    ['ESG', '폐기물 없는 ZERO'],
-    ['안전', 'HVAC, 비상문'],
-  ], 'run--six')}
+          <div class="app">
+            <div class="app-text">
+              <h3>PlusUltra</h3>
+              <p>달 토지 개척 서비스 앱입니다. 달 표면을 지도처럼 둘러보고, 궤도를 도는 탐사선과 아폴로 탐사 목록을 찾아볼 수 있습니다.</p>
+            </div>
+            <div class="app-shots">
+              <img src="${root}images/services/plus-orbit.jpg" alt="달 궤도의 탐사선을 보여 주는 화면" loading="lazy" width="640" height="1386" />
+              <img src="${root}images/services/plus-surface.jpg" alt="달 표면을 확대한 탐사 화면" loading="lazy" width="640" height="1386" />
+              <img src="${root}images/services/plus-list.jpg" alt="아폴로 탐사 목록 화면" loading="lazy" width="640" height="1386" />
+            </div>
+          </div>
+          <div class="tiles">
+${WEBS.map(([k, n, img]) => shot(root, [k, n, `services/${img}`, `${k} ${n} 화면`], ' shot--screen')).join('\n')}
+          </div>
         </div>
       </section>
 
-      <section class="sheet sheet--tint">
+      <section class="sheet sheet--tint svc" id="media">
         <div class="shell">
-          <h2 class="line">부가 서비스</h2>
-          <div class="duo">
-            <article>
-              <h3>ESG 이벤트 서비스</h3>
-              <p class="duo-en">GREEN CHAIN</p>
-              <p>행사 전 과정에 친환경 기준을 적용하는 ESG 이벤트 솔루션입니다.</p>
-            </article>
-            <article>
-              <h3>온 국민이 만드는 9.99초의 기적</h3>
-              <p class="duo-en">PROJECT 9.99</p>
-              <p>대한민국 100m 육상 기록 9.99초를 염원하는 대규모 이벤트 프로젝트입니다.</p>
-              <ul>
-                <li>도심 한복판에서 펼쳐지는 1:1 100m 육상 라이벌전</li>
-                <li>연간 화제성을 잇는 온오프 통합 콘텐츠</li>
-                <li>집객 효과를 높이는 아티스트 공연</li>
-                <li>엘리트 선수부터 일반인까지 폭넓은 참여</li>
-              </ul>
-            </article>
+          <div class="svc-head">
+            <h2>콘텐츠 제작</h2>
+            <p>공연장을 채우는 배경영상부터 제품 홍보 영상, 세로형 숏폼까지 모션과 3D로 만듭니다. 전시에 들어가는 미디어아트도 직접 제작합니다.</p>
+          </div>
+          <div class="films">
+${FILMS.map(([k, n, img]) => shot(root, [k, n, `services/${img}`, `${k} ${n}`])).join('\n')}
+          </div>
+          <div class="shorts">
+            <div>
+              <h3>비노파라다이스 숏폼</h3>
+              <p>와인과 어울리는 한 접시를 회차마다 하나씩 소개하는 세로형 영상입니다.</p>
+            </div>
+${[1, 2, 3, 4, 5].map((n) => `            <img src="${root}images/services/short-${n}.jpg" alt="비노파라다이스 숏폼 ${n}화" loading="lazy" width="640" height="1137" />`).join('\n')}
           </div>
         </div>
-      </section>`,
+      </section>
+
+      <section class="sheet svc">
+        <div class="shell plans">
+          <article>
+            <h2>PROJECT 9.99</h2>
+            <p>대한민국 100m 육상 9초대 기록을 염원하는 대규모 이벤트 프로젝트입니다. 엘리트 선수와 일반인이 참여하는 도심 1:1 라이벌전을 중심으로, 아티스트 공연과 연간 온오프라인 콘텐츠를 함께 기획했습니다.</p>
+          </article>
+          <article>
+            <h2>GREEN CHAIN</h2>
+            <p>행사 전 과정에 친환경 기준을 적용하는 ESG 이벤트 솔루션입니다.</p>
+          </article>
+        </div>
+      </section>
+
+${closing(root)}`,
 });
 
 const contact = (root) => page({
