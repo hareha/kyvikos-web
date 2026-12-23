@@ -94,7 +94,7 @@ const PILLARS = [
 const FIELDS = [
   ['event', '전시, 이벤트, 행사', '기획, 연출, 시공부터 현장 운영까지', 'apec/real-drone', '상공에서 내려다본 APEC CEO Summit 특별만찬'],
   ['prevue', 'preVue', '행사장을 3D로 미리 짓는 사전 시뮬레이션', 'hyundai/sim-atrium', '현대자동차 전시장 아트리움을 3D로 옮긴 시뮬레이션'],
-  ['it', 'IT 개발', '앱, 웹사이트, 쇼핑몰, AR', 'services/web-dongkuk', '동국산업 홈페이지 첫 화면'],
+  ['it', 'IT 개발', '앱, 웹사이트, 쇼핑몰, AR', 'plusultra/moon-wide', '달 탐사 앱 PlusUltra의 달'],
   ['media', '콘텐츠 제작', '콘서트 배경영상, 홍보 영상, 숏폼', 'services/treasure', 'YG TREASURE 콘서트 무대와 배경영상'],
 ];
 
@@ -116,14 +116,39 @@ const STEPS = [
   ['현장에서 그대로 운영합니다', '확정한 배치대로 설치하고 조명, 음향, 영상을 직접 운영합니다.', 'apec/real-foh', '무대를 보며 장비를 다루는 콘솔 부스'],
 ];
 
+/* 전체 페이지 캡처. 손을 올리면 아래까지 훑는다 */
 const WEBS = [
-  ['동국산업', '홈페이지 리뉴얼', 'web-dongkuk'],
-  ['유니콘한국어', '한국어 교육 플랫폼', 'web-unicorn'],
-  ['효성', '임직원몰', 'web-hyosung'],
-  ['세방여행', '아웃바운드 몰', 'web-sebang'],
-  ['KPOP LIVE', '댄스 아카데미', 'web-kpoplive'],
-  ['움직이는 표지', 'AR을 활용한 잡지 표지', 'ar-cover'],
+  ['동국산업', '홈페이지 리뉴얼', 'web-dongkuk-full', 1400, 2150],
+  ['세방여행', '해외여행 상품몰', 'web-sebang-full', 777, 1416],
+  ['효성', '임직원몰', 'web-hyosung-full', 1400, 1461],
+  ['KPOP LIVE', '댄스 강의 플랫폼', 'web-kpoplive-full', 1400, 2380],
+  ['유니콘한국어', '한국어 학습 웹과 앱', 'web-unicorn-full', 1400, 1719],
+  ['움직이는 표지', 'AR로 재생되는 잡지 표지', 'ar-cover-tall', 848, 1010],
 ];
+
+/* PlusUltra. 수치와 기능은 사업 완료 보고서와 스토어 등록 정보에 있는 것만 쓴다 */
+const ERAS = [
+  ['#ffe664', '코페르니쿠스기', '11억 년 전부터 지금까지'],
+  ['#f0aa3c', '에라토스테네스기', '32억~11억 년 전'],
+  ['#6496dc', '임브리움기', '39억~32억 년 전'],
+  ['#a064b4', '넥타리스기', '39.2억~39억 년 전'],
+  ['#82418c', '프리넥타리스기', '45억~39.2억 년 전'],
+];
+const ROCKS = [
+  ['#2846aa', '바다를 채운 현무암'],
+  ['#e6503c', '젊은 충돌구'],
+  ['#b9a06e', '평원 퇴적물'],
+  ['#d250a0', '오리엔탈레 분지'],
+];
+const legend = (rows) => `<ul class="legend">${rows.map(([c, t, d]) => `<li><i style="--c:${c}"></i>${t}${d ? `<span>${d}</span>` : ''}</li>`).join('')}</ul>`;
+const MOON_LAYERS = [
+  ['surface', '달 표면', '<p>앱에 쓴 것과 같은 NASA 공개 자료로 웹에 옮긴 달입니다. 끌어서 돌려 보세요.</p>'],
+  ['sites', '착륙지점', '<p>1959년 루나 2호부터 2025년까지 탐사선이 닿은 55곳입니다. 점을 가리키면 이름과 날짜가 표시됩니다.</p>'],
+  ['age', '지질시대', legend(ERAS)],
+  ['units', '암석층', `<p>미국 지질조사국 지질도를 바탕으로 암석을 18가지로 나눴습니다.</p>${legend(ROCKS)}`],
+  ['grid', '구역 격자', '<p>달 전체를 한 변 약 38m 구역 258억 개로 나눕니다. 화면의 선은 그 가운데 큰 눈금입니다.</p>'],
+];
+const APP_STORE = 'https://apps.apple.com/kr/app/cosmic-hub/id6770396244';
 
 const FILMS = [
   ['YG WINNER', '예뻤더라 콘서트 배경영상', 'winner'],
@@ -138,7 +163,7 @@ const LEDGER = [
   ['정부, 공공기관', ['광복회, 국가보훈부 주요 기념행사 다수', '광복 80주년 대한민국 임시정부수립 보훈단체 합동기념식']],
   ['행사, 이벤트, 전시', ['비노파라다이스 하정우 와인 출시 행사', 'HS효성 연세대학교 아카라카 축제 부스 운영', '성동구청 XR EVENT']],
   ['IT 개발', [
-    '달 토지 개척 서비스 PlusUltra', '동국산업 홈페이지 리뉴얼', '노블레스 몰 리뉴얼',
+    '동국산업 홈페이지 리뉴얼', '노블레스 몰 리뉴얼',
     '한국어 교육 플랫폼 유니콘한국어 앱', 'KPOP LIVE 댄스 아카데미', '주식회사 효성 임직원몰',
     '세방여행 아웃바운드 몰', 'AR 기술을 활용한 움직이는 표지',
   ]],
@@ -384,6 +409,14 @@ const works = (root) => page({
         </span>
       </a>`).join('\n\n')}
 
+      <a class="full full--tall full--link full--moon" href="${root}works/plusultra/">
+        <img src="${root}images/plusultra/moon-wide.jpg" alt="비스듬한 빛을 받은 달 표면" loading="lazy" width="2000" height="1250" />
+        <span class="full-over shell">
+          <span class="over-name">달 탐사 앱 PlusUltra</span>
+          <span class="over-meta">주식회사 플러스울트라<i>iOS, Android</i></span>
+        </span>
+      </a>
+
       <section class="sheet">
         <div class="shell">
           <h2 class="line">그 외 실적</h2>
@@ -506,25 +539,45 @@ ${STEPS.map(([t, d, img, alt]) => `            <article>
         </div>
       </section>
 
-      <section class="sheet svc" id="it">
-        <div class="shell">
-          <div class="svc-head">
-            <h2>IT 개발</h2>
-            <p>행사와 연계한 웹·앱은 외주 없이 내부에서 만듭니다. 기업 홈페이지와 임직원몰, 교육 플랫폼, AR 콘텐츠도 구축해 왔습니다.</p>
-          </div>
-          <div class="app">
-            <div class="app-text">
-              <h3>PlusUltra</h3>
-              <p>달 토지 개척 서비스 앱입니다. 달 표면을 지도처럼 둘러보고, 궤도를 도는 탐사선과 아폴로 탐사 목록을 찾아볼 수 있습니다.</p>
-            </div>
-            <div class="app-shots">
-              <img src="${root}images/services/plus-orbit.jpg" alt="달 궤도의 탐사선을 보여 주는 화면" loading="lazy" width="640" height="1386" />
-              <img src="${root}images/services/plus-surface.jpg" alt="달 표면을 확대한 탐사 화면" loading="lazy" width="640" height="1386" />
-              <img src="${root}images/services/plus-list.jpg" alt="아폴로 탐사 목록 화면" loading="lazy" width="640" height="1386" />
+      <section class="svc svc--it" id="it">
+        <div class="sheet sheet--head">
+          <div class="shell">
+            <div class="svc-head">
+              <h2>IT 개발</h2>
+              <p>기획과 디자인부터 앱, 웹사이트, 관리자 시스템, 출시까지 외주 없이 내부에서 만듭니다. 행사와 연계한 웹·앱도 같은 팀이 맡습니다.</p>
             </div>
           </div>
-          <div class="tiles">
-${WEBS.map(([k, n, img]) => shot(root, [k, n, `services/${img}`, `${k} ${n} 화면`], ' shot--screen')).join('\n')}
+        </div>
+
+        <div class="moon" data-moon="panel">
+          <div class="moon-view">
+            <img class="moon-still" src="${root}images/plusultra/moon-still.webp" alt="" loading="lazy" width="1600" height="1600" />
+            <canvas aria-hidden="true"></canvas>
+            <div class="moon-labels" aria-hidden="true"></div>
+            <div class="moon-grab" data-grab tabindex="0" role="img" aria-label="끌어서 돌려 보는 달. 좌우 화살표로도 돌릴 수 있습니다"></div>
+          </div>
+          <div class="moon-text shell">
+            <div>
+              <h3>달 탐사 앱<br />PlusUltra</h3>
+              <ul class="moon-layers">
+${MOON_LAYERS.map(([k, t, body], i) => `                <li${i === 0 ? ' class="on"' : ''}>
+                  <button type="button" data-layer="${k}" aria-expanded="${i === 0}">${t}</button>
+                  <div class="moon-note"><div>${body}</div></div>
+                </li>`).join('\n')}
+              </ul>
+              <a class="btn" href="${root}works/plusultra/">PlusUltra 프로젝트 보기</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="shell">
+            <div class="webs">
+${WEBS.map(([k, n, img, w, h]) => `              <figure>
+                <div class="web-pane"><img src="${root}images/services/${img}.jpg" alt="${k} ${n} 화면" loading="lazy" width="${w}" height="${h}" /></div>
+                <figcaption><b>${k}</b><span>${n}</span></figcaption>
+              </figure>`).join('\n')}
+            </div>
           </div>
         </div>
       </section>
@@ -645,6 +698,119 @@ ${v.small.map(([f, alt]) => `            <figure>
   });
 };
 
+const PLUS_ROLES = [
+  ['기획', ['서비스 구조와 메뉴', '이용 흐름과 화면 설계', '구역, 이용권, 콘텐츠 운영 정책']],
+  ['브랜드, 디자인', ['로고, 색, 서체', '앱 아이콘과 로딩 화면', '앱 전체 화면 디자인']],
+  ['앱 개발', ['iOS와 Android 앱', '3D 달 지도와 구역 격자', '실제 하늘의 달을 찾는 AR', '소셜 로그인과 앱 내 결제']],
+  ['운영 준비', ['관리자 웹', 'AI 기사 제작 도구', '기기별 테스트', 'App Store와 Google Play 등록']],
+];
+const PLUS_SCREENS = [
+  ['app-insight', '달과 우주 소식을 읽고', '우주복 사진이 걸린 기사 화면'],
+  ['app-satellite', '지금 달을 도는 위성을 찾고', '다누리와 LRO의 궤도가 보이는 화면'],
+  ['app-mineral', '광물이 모인 곳을 살피고', '광물 분포를 색으로 칠한 달'],
+  ['app-ai', 'AI에게 구역을 추천받아', 'AI가 고른 구역 세 곳과 추천 이유'],
+  ['app-pick', '내 구역으로 남깁니다', '격자에서 구역 하나를 고른 화면'],
+];
+const PLUS_NEWS = [
+  ['원문 수집', '달 관련 기사 주소를 관리자 웹에 등록합니다.'],
+  ['사실 추출', 'AI가 원문에서 확인된 사실만 골라 정리합니다.'],
+  ['초안 작성', '정리한 사실로 기사 초안을 씁니다.'],
+  ['검토와 발행', '운영자가 고치고 승인한 글만 앱에 올라갑니다.'],
+];
+
+const plusultra = (root) => page({
+  root, current: 'works/',
+  title: 'PlusUltra 달 탐사 앱 · 주식회사 큐비크스',
+  desc: '3D 달 지도에서 착륙지점과 지질, 위성을 탐사하고 38m 구역을 개척하는 iOS·Android 앱. 기획부터 디자인, 개발, 출시까지 큐비크스가 맡았습니다.',
+  main: `      <div class="story" data-moon="story">
+        <div class="moon-view">
+          <img class="moon-still" src="${root}images/plusultra/moon-still.webp" alt="" fetchpriority="high" width="1600" height="1600" />
+          <canvas aria-hidden="true"></canvas>
+          <div class="moon-labels" aria-hidden="true"></div>
+        </div>
+        <section class="chapter chapter--open on" data-pose="open">
+          <div class="shell">
+            <h1>달 탐사 앱<br />PlusUltra</h1>
+            <p>주식회사 플러스울트라, iOS와 Android</p>
+          </div>
+        </section>
+        <section class="chapter" data-pose="sites">
+          <div class="shell">
+            <div class="chapter-text">
+              <h2>탐사선이 닿은 자리를 지도에 담았습니다</h2>
+              <p>아폴로 11호부터 찬드라얀 3호까지, 착륙지점을 누르면 임무와 날짜, 위치를 읽을 수 있습니다. 다누리처럼 지금 달을 도는 위성의 궤도도 함께 보입니다.</p>
+            </div>
+            <img class="screen" src="${root}images/plusultra/app-landing.webp" alt="달 지도에서 아폴로 11호 착륙지점을 고른 앱 화면" loading="lazy" width="640" height="1389" />
+          </div>
+        </section>
+        <section class="chapter" data-pose="units">
+          <div class="shell">
+            <div class="chapter-text">
+              <h2>광물과 암석을 색으로 읽습니다</h2>
+              <p>광물 12종과 암석층 18종, 지질시대 다섯 개를 달 표면에 겹쳐 봅니다. NASA 공개 자료와 미국 지질조사국 지질도를 썼습니다.</p>
+              ${legend(ROCKS)}
+            </div>
+            <img class="screen" src="${root}images/plusultra/app-units.webp" alt="암석층을 색으로 나눈 달을 보여 주는 앱 화면" loading="lazy" width="410" height="892" />
+          </div>
+        </section>
+        <section class="chapter" data-pose="grid">
+          <div class="shell">
+            <div class="chapter-text">
+              <h2>달을 구역 258억&nbsp;개로 나눴습니다</h2>
+              <p>한 변 약 38m의 구역마다 고유한 주소가 있습니다. 마음에 드는 곳을 개척하면 앱 안에 내 구역으로 남고, 위치와 면적, 지질 정보를 다시 볼 수 있습니다.</p>
+            </div>
+            <img class="screen" src="${root}images/plusultra/app-grid.webp" alt="달 전체에 구역 격자를 씌운 앱 화면" loading="lazy" width="640" height="1389" />
+          </div>
+        </section>
+      </div>
+
+      <section class="sheet">
+        <div class="shell">
+          <h2 class="line">기획부터 출시까지 한 팀이 만들었습니다</h2>
+          <dl class="ledger">
+${PLUS_ROLES.map(([dt, items]) => `            <div>
+              <dt>${dt}</dt>
+              <dd>
+                <ul>
+${items.map((x) => `                  <li>${x}</li>`).join('\n')}
+                </ul>
+              </dd>
+            </div>`).join('\n')}
+          </dl>
+${run([
+    ['클라이언트', '주식회사 플러스울트라'],
+    ['기간', '2026년 1월~7월'],
+    ['언어', '한국어, 영어'],
+    ['출시 이름', `<a href="${APP_STORE}" target="_blank" rel="noopener">Cosmic Hub</a>`],
+  ], 'run--plus')}
+        </div>
+      </section>
+
+      <section class="sheet sheet--tint reel-wrap">
+        <div class="shell"><h2 class="line">앱을 쓰는 순서</h2></div>
+        <ol class="reel">
+${PLUS_SCREENS.map(([img, t, alt]) => `          <li><img class="screen" src="${root}images/plusultra/${img}.webp" alt="${alt}" loading="lazy" width="640" height="1389" /><span>${t}</span></li>`).join('\n')}
+        </ol>
+      </section>
+
+      <section class="sheet">
+        <div class="shell newsroom">
+          <h2 class="line">기사는 AI가 쓰고, 사람이 확인해 올립니다</h2>
+          <ol>
+${PLUS_NEWS.map(([t, d]) => `            <li><b>${t}</b><p>${d}</p></li>`).join('\n')}
+          </ol>
+        </div>
+      </section>
+
+      <a class="full full--tall full--link full--next" href="${root}works/${VENUES[0].id}/">
+        <img src="${root}images/${VENUES[0].hero[0]}.jpg" alt="${VENUES[0].hero[1]}" loading="lazy" width="1800" height="1200" />
+        <span class="full-over shell">
+          <span class="over-kicker">다음 프로젝트</span>
+          <span class="over-name">${VENUES[0].name}</span>
+        </span>
+      </a>`,
+});
+
 /* ── 쓰기 ───────────────────────── */
 
 const out = async (path, html) => {
@@ -660,6 +826,7 @@ await out('works/index.html', works('../'));
 await out('services/index.html', services('../'));
 await out('about/index.html', about('../'));
 await out('contact/index.html', contact('../'));
+await out('works/plusultra/index.html', plusultra('../../'));
 
 for (const [i, v] of VENUES.entries()) {
   const { project } = await import(pathToFileURL(resolve(ROOT, `src/venues/${v.id}/data.js`)).href);

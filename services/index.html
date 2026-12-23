@@ -109,48 +109,81 @@
         </div>
       </section>
 
-      <section class="sheet svc" id="it">
-        <div class="shell">
-          <div class="svc-head">
-            <h2>IT 개발</h2>
-            <p>행사와 연계한 웹·앱은 외주 없이 내부에서 만듭니다. 기업 홈페이지와 임직원몰, 교육 플랫폼, AR 콘텐츠도 구축해 왔습니다.</p>
-          </div>
-          <div class="app">
-            <div class="app-text">
-              <h3>PlusUltra</h3>
-              <p>달 토지 개척 서비스 앱입니다. 달 표면을 지도처럼 둘러보고, 궤도를 도는 탐사선과 아폴로 탐사 목록을 찾아볼 수 있습니다.</p>
-            </div>
-            <div class="app-shots">
-              <img src="../images/services/plus-orbit.jpg" alt="달 궤도의 탐사선을 보여 주는 화면" loading="lazy" width="640" height="1386" />
-              <img src="../images/services/plus-surface.jpg" alt="달 표면을 확대한 탐사 화면" loading="lazy" width="640" height="1386" />
-              <img src="../images/services/plus-list.jpg" alt="아폴로 탐사 목록 화면" loading="lazy" width="640" height="1386" />
+      <section class="svc svc--it" id="it">
+        <div class="sheet sheet--head">
+          <div class="shell">
+            <div class="svc-head">
+              <h2>IT 개발</h2>
+              <p>기획과 디자인부터 앱, 웹사이트, 관리자 시스템, 출시까지 외주 없이 내부에서 만듭니다. 행사와 연계한 웹·앱도 같은 팀이 맡습니다.</p>
             </div>
           </div>
-          <div class="tiles">
-            <figure class="shot shot--screen">
-              <img src="../images/services/web-dongkuk.jpg" alt="동국산업 홈페이지 리뉴얼 화면" loading="lazy" width="1600" height="1067" />
-              <figcaption><b>동국산업</b><span>홈페이지 리뉴얼</span></figcaption>
-            </figure>
-            <figure class="shot shot--screen">
-              <img src="../images/services/web-unicorn.jpg" alt="유니콘한국어 한국어 교육 플랫폼 화면" loading="lazy" width="1600" height="1067" />
-              <figcaption><b>유니콘한국어</b><span>한국어 교육 플랫폼</span></figcaption>
-            </figure>
-            <figure class="shot shot--screen">
-              <img src="../images/services/web-hyosung.jpg" alt="효성 임직원몰 화면" loading="lazy" width="1600" height="1067" />
-              <figcaption><b>효성</b><span>임직원몰</span></figcaption>
-            </figure>
-            <figure class="shot shot--screen">
-              <img src="../images/services/web-sebang.jpg" alt="세방여행 아웃바운드 몰 화면" loading="lazy" width="1600" height="1067" />
-              <figcaption><b>세방여행</b><span>아웃바운드 몰</span></figcaption>
-            </figure>
-            <figure class="shot shot--screen">
-              <img src="../images/services/web-kpoplive.jpg" alt="KPOP LIVE 댄스 아카데미 화면" loading="lazy" width="1600" height="1067" />
-              <figcaption><b>KPOP LIVE</b><span>댄스 아카데미</span></figcaption>
-            </figure>
-            <figure class="shot shot--screen">
-              <img src="../images/services/ar-cover.jpg" alt="움직이는 표지 AR을 활용한 잡지 표지 화면" loading="lazy" width="1600" height="1067" />
-              <figcaption><b>움직이는 표지</b><span>AR을 활용한 잡지 표지</span></figcaption>
-            </figure>
+        </div>
+
+        <div class="moon" data-moon="panel">
+          <div class="moon-view">
+            <img class="moon-still" src="../images/plusultra/moon-still.webp" alt="" loading="lazy" width="1600" height="1600" />
+            <canvas aria-hidden="true"></canvas>
+            <div class="moon-labels" aria-hidden="true"></div>
+            <div class="moon-grab" data-grab tabindex="0" role="img" aria-label="끌어서 돌려 보는 달. 좌우 화살표로도 돌릴 수 있습니다"></div>
+          </div>
+          <div class="moon-text shell">
+            <div>
+              <h3>달 탐사 앱<br />PlusUltra</h3>
+              <ul class="moon-layers">
+                <li class="on">
+                  <button type="button" data-layer="surface" aria-expanded="true">달 표면</button>
+                  <div class="moon-note"><div><p>앱에 쓴 것과 같은 NASA 공개 자료로 웹에 옮긴 달입니다. 끌어서 돌려 보세요.</p></div></div>
+                </li>
+                <li>
+                  <button type="button" data-layer="sites" aria-expanded="false">착륙지점</button>
+                  <div class="moon-note"><div><p>1959년 루나 2호부터 2025년까지 탐사선이 닿은 55곳입니다. 점을 가리키면 이름과 날짜가 표시됩니다.</p></div></div>
+                </li>
+                <li>
+                  <button type="button" data-layer="age" aria-expanded="false">지질시대</button>
+                  <div class="moon-note"><div><ul class="legend"><li><i style="--c:#ffe664"></i>코페르니쿠스기<span>11억 년 전부터 지금까지</span></li><li><i style="--c:#f0aa3c"></i>에라토스테네스기<span>32억~11억 년 전</span></li><li><i style="--c:#6496dc"></i>임브리움기<span>39억~32억 년 전</span></li><li><i style="--c:#a064b4"></i>넥타리스기<span>39.2억~39억 년 전</span></li><li><i style="--c:#82418c"></i>프리넥타리스기<span>45억~39.2억 년 전</span></li></ul></div></div>
+                </li>
+                <li>
+                  <button type="button" data-layer="units" aria-expanded="false">암석층</button>
+                  <div class="moon-note"><div><p>미국 지질조사국 지질도를 바탕으로 암석을 18가지로 나눴습니다.</p><ul class="legend"><li><i style="--c:#2846aa"></i>바다를 채운 현무암</li><li><i style="--c:#e6503c"></i>젊은 충돌구</li><li><i style="--c:#b9a06e"></i>평원 퇴적물</li><li><i style="--c:#d250a0"></i>오리엔탈레 분지</li></ul></div></div>
+                </li>
+                <li>
+                  <button type="button" data-layer="grid" aria-expanded="false">구역 격자</button>
+                  <div class="moon-note"><div><p>달 전체를 한 변 약 38m 구역 258억 개로 나눕니다. 화면의 선은 그 가운데 큰 눈금입니다.</p></div></div>
+                </li>
+              </ul>
+              <a class="btn" href="../works/plusultra/">PlusUltra 프로젝트 보기</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="shell">
+            <div class="webs">
+              <figure>
+                <div class="web-pane"><img src="../images/services/web-dongkuk-full.jpg" alt="동국산업 홈페이지 리뉴얼 화면" loading="lazy" width="1400" height="2150" /></div>
+                <figcaption><b>동국산업</b><span>홈페이지 리뉴얼</span></figcaption>
+              </figure>
+              <figure>
+                <div class="web-pane"><img src="../images/services/web-sebang-full.jpg" alt="세방여행 해외여행 상품몰 화면" loading="lazy" width="777" height="1416" /></div>
+                <figcaption><b>세방여행</b><span>해외여행 상품몰</span></figcaption>
+              </figure>
+              <figure>
+                <div class="web-pane"><img src="../images/services/web-hyosung-full.jpg" alt="효성 임직원몰 화면" loading="lazy" width="1400" height="1461" /></div>
+                <figcaption><b>효성</b><span>임직원몰</span></figcaption>
+              </figure>
+              <figure>
+                <div class="web-pane"><img src="../images/services/web-kpoplive-full.jpg" alt="KPOP LIVE 댄스 강의 플랫폼 화면" loading="lazy" width="1400" height="2380" /></div>
+                <figcaption><b>KPOP LIVE</b><span>댄스 강의 플랫폼</span></figcaption>
+              </figure>
+              <figure>
+                <div class="web-pane"><img src="../images/services/web-unicorn-full.jpg" alt="유니콘한국어 한국어 학습 웹과 앱 화면" loading="lazy" width="1400" height="1719" /></div>
+                <figcaption><b>유니콘한국어</b><span>한국어 학습 웹과 앱</span></figcaption>
+              </figure>
+              <figure>
+                <div class="web-pane"><img src="../images/services/ar-cover-tall.jpg" alt="움직이는 표지 AR로 재생되는 잡지 표지 화면" loading="lazy" width="848" height="1010" /></div>
+                <figcaption><b>움직이는 표지</b><span>AR로 재생되는 잡지 표지</span></figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>

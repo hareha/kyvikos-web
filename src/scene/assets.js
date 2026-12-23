@@ -9,7 +9,8 @@ import { revealable } from './kit.js';
  * 셰이더 부담을 줄이기 위해 표준 재질은 '디퓨즈 + 노멀' 두 장만 쓴다.
  */
 
-const BASE = import.meta.env.BASE_URL;
+/* 빌드 base 가 './' 라 하위 페이지에서는 어긋난다. 페이지가 적어 둔 뿌리를 쓴다 */
+const BASE = document.body.dataset.root ?? './';
 
 // ── 로딩 대기 ────────────────────────────────────────────────
 // 텍스처가 도착하기 전에는 재질이 검게 그려지므로, 공간을 보여주기 전에 로딩을 기다린다.

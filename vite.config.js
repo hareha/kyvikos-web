@@ -11,6 +11,7 @@ const PAGES = [
   'works/hyundai/index',
   'works/basquiat/index',
   'works/localpower/index',
+  'works/plusultra/index',
 ];
 
 export default defineConfig({

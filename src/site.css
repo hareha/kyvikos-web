@@ -57,6 +57,11 @@ body.onpaper .topbar {
   color: var(--color-ink);
   text-shadow: none;
 }
+/* 달 위에서는 글이 레일 밑으로 지나가므로 바탕을 깐다 */
+body.onmoon .topbar {
+  background: color-mix(in oklab, var(--photo-bed) 90%, transparent);
+  text-shadow: none;
+}
 /* 워드마크는 회사소개서의 로고 원본(흰색)을 쓰고, 종이 위에서는 뒤집는다 */
 .logo {
   display: block;
@@ -728,11 +733,6 @@ a[aria-disabled="true"] {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.shot--screen img {
-  object-position: 50% 0;
-  outline: var(--rule-hair) solid var(--color-rule);
-  outline-offset: -1px;
-}
 
 .fields {
   display: grid;
@@ -838,7 +838,6 @@ a[aria-disabled="true"] {
 }
 .steps h3,
 .ways h3,
-.app h3,
 .shorts h3 {
   font-size: var(--text-lg);
   line-height: 1.35;
@@ -849,42 +848,16 @@ a[aria-disabled="true"] {
 }
 .steps p,
 .ways p,
-.app p,
 .shorts p {
   margin-top: var(--space-xs);
   font-size: var(--text-sm);
   line-height: 1.7;
 }
 .ways p,
-.app p,
 .shorts p {
   color: var(--color-ink-2);
 }
 
-.app {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: var(--space-2xl);
-  align-items: center;
-  margin-bottom: var(--space-2xl);
-  padding: var(--space-2xl);
-  background: var(--color-paper-3);
-}
-.app-shots {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-lg);
-}
-.app-shots img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xl) var(--space-lg);
-}
 
 /* 첫 장만 두 칸 두 줄 */
 .films {
@@ -953,14 +926,12 @@ a[aria-disabled="true"] {
 @media (max-width: 60rem) {
   .fields,
   .jump,
-  .tiles,
   .films {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .svc-head,
   .intro,
   .plans,
-  .app,
   .steps,
   .ways {
     grid-template-columns: minmax(0, 1fr);
@@ -991,13 +962,6 @@ a[aria-disabled="true"] {
   .films .shot:last-child {
     grid-column: 1 / -1;
   }
-  .app {
-    gap: var(--space-xl);
-    padding: var(--space-lg);
-  }
-  .app-shots {
-    gap: var(--space-sm);
-  }
   /* 숏폼은 옆으로 넘겨 본다 */
   .shorts {
     grid-template-columns: none;
@@ -1015,6 +979,462 @@ a[aria-disabled="true"] {
   }
   .shorts img {
     grid-row: 2;
+  }
+}
+
+/* ── 달 ───────────────────────── */
+.svc--it {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.sheet--head {
+  padding-bottom: 0;
+}
+.moon,
+.story {
+  position: relative;
+  background: var(--photo-bed);
+  color: var(--color-ink-on-photo);
+}
+.moon {
+  height: max(100svh, 860px);
+  max-height: 1100px;
+  overflow: clip;
+}
+.moon-view {
+  position: absolute;
+  inset: 0;
+}
+.moon-view canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+.moon-view.live canvas {
+  opacity: 1;
+}
+.moon-still {
+  position: absolute;
+  top: 50%;
+  left: 70%;
+  width: auto;
+  height: 84%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity 900ms var(--ease-out);
+}
+.moon-view.live .moon-still {
+  opacity: 0;
+}
+/* 원 밖까지 손이 닿되, 왼쪽 글을 덮지 않는다 */
+.moon-grab {
+  position: absolute;
+  inset: 0 0 0 40%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.moon-grab.held {
+  cursor: grabbing;
+}
+.moon-grab:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -8px;
+}
+.moon-labels {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.moon-labels span {
+  position: absolute;
+  top: -0.85em;
+  left: 9px;
+  opacity: 0;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  white-space: nowrap;
+  padding-inline: 6px;
+  background: color-mix(in oklab, var(--photo-bed) 62%, transparent);
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+/* 오른쪽 끝에서는 점의 왼쪽에 붙는다 */
+.moon-labels .flip {
+  right: calc(100% + 9px);
+  left: auto;
+}
+.moon-labels .tip {
+  z-index: 1;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-ink-on-photo);
+  color: var(--color-ink);
+}
+.moon-labels b {
+  display: block;
+  font-size: var(--text-sm);
+}
+.moon-text {
+  position: relative;
+  height: 100%;
+  padding-top: clamp(96px, 13svh, 150px);
+  pointer-events: none;
+}
+.moon-text > div {
+  width: min(400px, 100%);
+  pointer-events: auto;
+}
+.moon-text h3 {
+  font-size: var(--text-section);
+  line-height: 1.24;
+}
+.moon-layers {
+  margin: var(--space-xl) 0;
+  padding: 0;
+  list-style: none;
+}
+.moon-layers > li + li {
+  border-top: var(--rule-hair) solid color-mix(in oklab, currentColor 22%, transparent);
+}
+.moon-layers button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-lg);
+  text-align: left;
+  color: var(--color-muted-on-photo);
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.moon-layers button:hover,
+.moon-layers .on button {
+  color: inherit;
+}
+.moon-layers .on button {
+  font-weight: var(--display-weight);
+}
+.moon-layers button:focus-visible,
+.moon-text .btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.moon-note {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.moon-note > div {
+  overflow: hidden;
+}
+.moon-layers .on .moon-note {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.moon-note p,
+.moon-note .legend {
+  padding-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.moon-note p + .legend {
+  margin-top: calc(var(--space-sm) * -1);
+}
+.moon-text .btn {
+  color: inherit;
+}
+.legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  line-height: 1.9;
+}
+.legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: var(--space-sm);
+  background: var(--c);
+  vertical-align: -1px;
+}
+.legend span {
+  margin-left: var(--space-sm);
+  color: var(--color-muted-on-photo);
+}
+
+/* 전체 페이지 캡처. 손을 올리면 끝까지 훑어 내려간다 */
+.webs {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+}
+.webs figure {
+  --pane: 330px;
+  grid-column: span 3;
+  margin: 0;
+  min-width: 0;
+}
+.webs figure:nth-child(1) {
+  --pane: 560px;
+  grid-column: span 7;
+}
+.webs figure:nth-child(2) {
+  --pane: 560px;
+  grid-column: span 5;
+}
+.web-pane {
+  height: var(--pane);
+  overflow: hidden;
+  background: var(--color-paper-2);
+  outline: var(--rule-hair) solid var(--color-rule);
+}
+.web-pane img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  transition: transform 2600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .webs figure:hover img {
+    transform: translateY(min(0px, calc(-100% + var(--pane))));
+  }
+}
+.webs figcaption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.webs b {
+  display: block;
+  font-size: var(--text-md);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+
+/* ── PlusUltra 프로젝트: 달은 붙박이고 글이 지나간다 ── */
+.story .moon-view {
+  position: sticky;
+  inset: auto;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.story .moon-still {
+  top: 97%;
+  left: 80%;
+  height: 170%;
+}
+.chapter {
+  position: relative;
+  min-height: 130svh;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.chapter--open {
+  min-height: 100svh;
+  margin-top: -100svh;
+  align-items: flex-start;
+  padding-top: 22svh;
+}
+.chapter--open h1 {
+  font-size: var(--text-display);
+  line-height: 1.14;
+}
+.chapter--open p {
+  margin-top: var(--space-lg);
+  font-size: var(--text-md);
+  color: var(--color-muted-on-photo);
+}
+.chapter:not(.chapter--open) .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chapter-text {
+  width: min(350px, 100%);
+}
+.chapter-text h2 {
+  font-size: var(--text-2xl);
+  line-height: 1.3;
+}
+.chapter-text p,
+.chapter-text .legend {
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.chapter-text p {
+  color: color-mix(in oklab, var(--color-ink-on-photo) 82%, transparent);
+}
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+.chapter .screen {
+  width: clamp(200px, 18vw, 262px);
+  outline: 1px solid color-mix(in oklab, var(--color-ink-on-photo) 26%, transparent);
+}
+.run--plus {
+  margin-top: var(--space-2xl);
+}
+.run--plus a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+.reel-wrap {
+  overflow: clip;
+}
+.reel {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+.reel span {
+  display: block;
+  margin-top: var(--space-md);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.newsroom ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.newsroom li {
+  padding-top: var(--space-md);
+  border-top: var(--rule-head) solid var(--color-ink);
+}
+.newsroom b {
+  font-size: var(--text-lg);
+}
+.newsroom p {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-ink-2);
+}
+.full--moon > img {
+  filter: none;
+}
+
+@media (max-width: 60rem) {
+  .moon {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    padding-block: var(--rail) var(--space-2xl);
+  }
+  .moon .moon-view {
+    position: relative;
+    height: min(100vw, 62svh);
+    flex: none;
+  }
+  .moon .moon-still {
+    left: 50%;
+    height: 92%;
+  }
+  .moon-grab {
+    inset: 0;
+  }
+  .moon-text {
+    height: auto;
+    padding-top: 0;
+  }
+  .moon-text > div {
+    width: 100%;
+  }
+  .moon-layers {
+    margin-block: var(--space-lg);
+  }
+  .webs figure,
+  .webs figure:nth-child(1),
+  .webs figure:nth-child(2) {
+    --pane: 210px;
+    grid-column: span 6;
+  }
+  .webs figure:nth-child(-n + 2) {
+    --pane: 320px;
+    grid-column: 1 / -1;
+  }
+  .story .moon-still {
+    top: 86%;
+    left: 50%;
+    height: 95%;
+  }
+  .chapter--open {
+    padding-top: 16svh;
+  }
+  /* 달은 위쪽, 글과 화면은 아래쪽 */
+  .chapter:not(.chapter--open) {
+    min-height: 120svh;
+    align-items: flex-end;
+    padding-bottom: 6svh;
+  }
+  .chapter:not(.chapter--open) .shell {
+    align-items: flex-end;
+    gap: var(--space-md);
+  }
+  .chapter-text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .chapter-text h2 {
+    font-size: var(--text-xl);
+  }
+  .chapter-text .legend {
+    display: none;
+  }
+  .chapter .screen {
+    flex: none;
+    width: 34vw;
+    max-width: 200px;
+    border-radius: 14px;
+  }
+  .reel {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(58vw, 240px);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--gutter);
+  }
+  .reel li {
+    scroll-snap-align: start;
+  }
+  .newsroom ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moon-view canvas,
+  .moon-still,
+  .web-pane img {
+    transition: none;
   }
 }
 

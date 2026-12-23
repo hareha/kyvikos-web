@@ -38,7 +38,7 @@ export function initChrome() {
 function initRail() {
   const rail = document.querySelector('.topbar');
   if (!rail) return;
-  const photos = document.querySelectorAll('.full, .stage');
+  const photos = document.querySelectorAll('.full, .stage, .moon, .story');
   if (!photos.length) {
     document.body.classList.add('onpaper');
     return;
@@ -47,11 +47,17 @@ function initRail() {
   const probe = () => {
     const y = rail.getBoundingClientRect().bottom - 8;
     let onPhoto = false;
+    let onMoon = false;
     for (const el of photos) {
       const r = el.getBoundingClientRect();
-      if (r.top <= y && r.bottom >= y) { onPhoto = true; break; }
+      if (r.top <= y && r.bottom >= y) {
+        onPhoto = true;
+        onMoon = el.matches('.moon') || (el.matches('.story') && r.top < -40);
+        break;
+      }
     }
     document.body.classList.toggle('onpaper', !onPhoto);
+    document.body.classList.toggle('onmoon', onMoon);
   };
 
   let queued = false;

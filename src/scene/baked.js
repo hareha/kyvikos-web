@@ -15,7 +15,8 @@ import { revealable, lineMaterials } from './kit.js';
  * objects(오브젝트 → 라이트맵 그룹)에서 가져온다.
  */
 
-const BASE = import.meta.env.BASE_URL;
+/* 빌드 base 가 './' 라 하위 페이지에서는 어긋난다. 페이지가 적어 둔 뿌리를 쓴다 */
+const BASE = document.body.dataset.root ?? './';
 const V = `?v=${__BUILD__}`; // 배포 버전 (캐시 무효화)
 const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const textureLoader = new THREE.TextureLoader();
